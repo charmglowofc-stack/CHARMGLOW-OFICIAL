@@ -3,354 +3,190 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHARMGLOW OFC | Administração</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHARMGLOW OFC | ADM</title>
 <style>
-:root {
-  --pink:#b8798e;
-  --pink-light:#f8edf1;
-  --dark:#33262c;
-  --muted:#8c7d83;
-  --white:#fff;
-  --bg:#faf8f9;
-}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--dark);
-}
-button{font:inherit;cursor:pointer}
-.layout{display:flex;min-height:100vh}
-.sidebar{
-  width:245px;
-  background:white;
-  border-right:1px solid #eee;
-  padding:28px 17px;
-  flex-shrink:0;
-}
-.brand{
-  text-align:center;
-  font-family:Georgia,serif;
-  font-size:21px;
-  letter-spacing:2px;
-  color:var(--pink);
-  padding:12px 0 30px;
-}
-.nav button{
-  width:100%;
-  display:flex;
-  gap:12px;
-  align-items:center;
-  border:0;
-  background:transparent;
-  color:#76666d;
-  padding:14px;
-  margin:4px 0;
-  border-radius:9px;
-  text-align:left;
-}
-.nav button.active,.nav button:hover{
-  background:var(--pink-light);
-  color:#995e74;
-}
-.main{flex:1;min-width:0}
-.topbar{
-  background:white;
-  padding:19px 30px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid #eee;
-  gap:12px;
-}
-.topbar h2{margin:0;font-size:19px}
-.admin{font-size:13px;color:var(--muted)}
-.content{padding:30px;max-width:1400px;margin:auto}
-.welcome{margin-bottom:26px}
-.welcome h1{font-family:Georgia,serif;font-size:29px;margin:0 0 8px}
-.welcome p{color:var(--muted);margin:0}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:16px;
-  margin-bottom:25px;
-}
-.card{
-  background:white;
-  border:1px solid #f0e9ec;
-  border-radius:13px;
-  padding:21px;
-  min-width:0;
-}
-.stat-label{font-size:13px;color:var(--muted)}
-.stat-value{font-size:27px;font-weight:bold;margin-top:12px}
-.stat-icon{font-size:23px;margin-bottom:12px}
-.panel{
-  background:white;
-  border:1px solid #f0e9ec;
-  border-radius:13px;
-  padding:22px;
-  margin-bottom:20px;
-}
-.panel h3{margin:0 0 17px;font-size:17px}
-.empty{
-  text-align:center;
-  color:var(--muted);
-  padding:35px 10px;
-  line-height:1.7;
-}
-.actions{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-}
-.action{
-  padding:18px;
-  border:1px solid #eee;
-  background:#fff;
-  border-radius:10px;
-  text-align:left;
-  color:var(--dark);
-}
-.action:hover{border-color:var(--pink);background:var(--pink-light)}
-.action strong{display:block;margin-bottom:7px}
-.action span{font-size:12px;color:var(--muted)}
+body{margin:0;background:#faf7f8;color:#382b31;font-family:Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-card{background:white;padding:32px;width:100%;max-width:390px;border:1px solid #f0e4e9;border-radius:16px;box-shadow:0 8px 35px #00000009}
+.logo{text-align:center;font:25px Georgia;color:#ad7187;letter-spacing:2px;margin-bottom:10px}
+.login-card p{text-align:center;color:#897780;font-size:14px;margin-bottom:25px}
+label{display:block;font-size:13px;margin:15px 0 7px}
+input{width:100%;padding:13px;border:1px solid #e6dce0;border-radius:8px;outline-color:#b8798e}
+.primary{width:100%;padding:14px;border:0;border-radius:8px;background:#ad7187;color:white;margin-top:22px}
+#message{font-size:13px;color:#a23e53;line-height:1.5}
+#app{display:none;min-height:100vh}
+header{height:65px;background:white;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;padding:0 25px;gap:12px}
+.brand{font:21px Georgia;color:#ad7187;letter-spacing:1px}
+.logout{border:1px solid #eadde2;background:white;color:#9d6078;padding:9px 14px;border-radius:7px}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+aside{width:230px;background:white;border-right:1px solid #eee;padding:20px 13px;flex-shrink:0}
+nav button{width:100%;border:0;background:white;text-align:left;padding:14px;border-radius:8px;color:#71616a;margin-bottom:5px}
+nav button.active,nav button:hover{background:#f8edf1;color:#a4677d}
+main{flex:1;min-width:0;padding:30px}
+h1{font:29px Georgia;margin:0 0 9px}
+.sub{color:#8b7b82;font-size:14px;margin-bottom:25px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card,.panel{background:white;border:1px solid #eee7ea;border-radius:12px;padding:20px;min-width:0}
+.card span{font-size:13px;color:#897982}
+.card strong{display:block;font-size:25px;margin-top:12px}
+.panel{margin-top:20px;line-height:1.6}
+.panel h3{margin-top:0}
 .page{display:none}
 .page.active{display:block}
-.primary{
-  background:var(--pink);
-  color:white;
-  border:0;
-  border-radius:8px;
-  padding:12px 17px;
-}
-.mobile-nav{display:none}
-.notice{
-  background:var(--pink-light);
-  padding:14px;
-  border-radius:9px;
-  color:#865568;
-  font-size:13px;
-  line-height:1.6;
-}
-@media(max-width:950px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:650px){
-  .layout{display:block}
-  .sidebar{display:none}
-  .topbar{padding:16px}
-  .content{padding:18px 14px 95px}
-  .welcome h1{font-size:24px}
-  .stats{gap:10px}
-  .card{padding:15px}
-  .stat-value{font-size:22px}
-  .actions{grid-template-columns:1fr}
-  .mobile-nav{
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    position:fixed;
-    bottom:0;
-    left:0;
-    right:0;
-    background:white;
-    border-top:1px solid #eee;
-    padding:9px 4px calc(9px + env(safe-area-inset-bottom));
-    z-index:10;
-  }
-  .mobile-nav button{
-    border:0;
-    background:white;
-    color:#796871;
-    font-size:11px;
-    padding:8px 2px;
-    display:flex;
-    flex-direction:column;
-    gap:5px;
-    align-items:center;
-  }
-  .mobile-nav button.active{color:var(--pink)}
-  .mobile-nav span{font-size:19px}
-  .admin{font-size:11px}
+.empty{color:#8b7b82;text-align:center;padding:25px 5px}
+#mobileNav{display:none}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ header{padding:0 13px;height:60px}
+ .brand{font-size:17px}
+ .layout{display:block}
+ aside{display:none}
+ main{padding:22px 14px 95px}
+ h1{font-size:25px}
+ .card{padding:14px}
+ .card strong{font-size:21px}
+ #mobileNav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #eee;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}
+ #mobileNav button{border:0;background:white;color:#796b72;font-size:11px;padding:8px 1px}
+ #mobileNav button.active{color:#ad7187}
 }
 </style>
 </head>
 <body>
 
-<div class="layout">
+<section id="login">
+ <div class="login-card">
+  <div class="logo">CHARMGLOW OFC</div>
+  <p>Painel administrativo</p>
+  <form id="loginForm">
+   <label for="email">E-mail</label>
+   <input id="email" type="email" placeholder="Seu e-mail" required autocomplete="username">
+   <label for="password">Senha</label>
+   <input id="password" type="password" placeholder="Sua senha" required autocomplete="current-password">
+   <button class="primary" id="loginButton">Entrar no painel</button>
+   <p id="message" role="alert"></p>
+  </form>
+ </div>
+</section>
 
-<aside class="sidebar">
+<section id="app">
+ <header>
   <div class="brand">CHARMGLOW OFC</div>
-  <nav class="nav">
-    <button class="active" data-page="inicio">🏠 Visão geral</button>
-    <button data-page="produtos">📦 Produtos</button>
-    <button data-page="pedidos">🛍 Pedidos</button>
-    <button data-page="estoque">🏷 Estoque</button>
-    <button data-page="clientes">👥 Clientes</button>
-    <button data-page="relatorios">📊 Relatórios</button>
-  </nav>
-</aside>
+  <button class="logout" id="logoutButton">Sair da conta</button>
+ </header>
+ <div class="layout">
+  <aside><nav id="desktopNav">
+   <button class="active" data-page="inicio">🏠 Visão geral</button>
+   <button data-page="produtos">📦 Produtos</button>
+   <button data-page="pedidos">🛍 Pedidos</button>
+   <button data-page="estoque">🏷 Estoque</button>
+   <button data-page="clientes">👥 Clientes</button>
+   <button data-page="relatorios">📊 Relatórios</button>
+  </nav></aside>
+  <main>
+   <section class="page active" id="inicio">
+    <h1>Bem-vinda! ♡</h1>
+    <p class="sub">Aqui você administra sua loja.</p>
+    <div class="cards">
+     <div class="card"><span>Total de pedidos</span><strong>—</strong></div>
+     <div class="card"><span>Faturamento</span><strong>—</strong></div>
+     <div class="card"><span>Produtos</span><strong>—</strong></div>
+     <div class="card"><span>Clientes</span><strong>—</strong></div>
+    </div>
+    <div class="panel"><h3>Pedidos recentes</h3><div class="empty">Conectaremos os pedidos reais nesta área.</div></div>
+   </section>
+   <section class="page" id="produtos"><h1>Produtos</h1><p class="sub">Cadastro, fotos, preços, cores e tamanhos.</p><div class="panel">Conectaremos o cadastro ao banco de dados.</div></section>
+   <section class="page" id="pedidos"><h1>Pedidos</h1><p class="sub">Acompanhe as compras.</p><div class="panel">Os pedidos aparecerão aqui.</div></section>
+   <section class="page" id="estoque"><h1>Estoque</h1><p class="sub">Controle de quantidades e variações.</p><div class="panel">O estoque aparecerá aqui.</div></section>
+   <section class="page" id="clientes"><h1>Clientes</h1><p class="sub">Cadastro e histórico de compras.</p><div class="panel">Os clientes aparecerão aqui.</div></section>
+   <section class="page" id="relatorios"><h1>Relatórios</h1><p class="sub">Desempenho da loja.</p><div class="panel">Seus relatórios aparecerão aqui.</div></section>
+  </main>
+ </div>
+ <nav id="mobileNav">
+  <button class="active" data-page="inicio">🏠<br>Início</button>
+  <button data-page="produtos">📦<br>Produtos</button>
+  <button data-page="pedidos">🛍<br>Pedidos</button>
+  <button data-page="estoque">🏷<br>Estoque</button>
+ </nav>
+</section>
 
-<main class="main">
-  <header class="topbar">
-    <h2 id="pageTitle">Visão geral</h2>
-    <div class="admin">👑 Administração</div>
-  </header>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-  <div class="content">
+const SUPABASE_URL = 'https://midaswvhuhgxqchhmscc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_dJOJutXiiAs-Oq8CN5wmLw_RKgJ0ANz';
+const ADMIN_EMAIL = 'charmglow@gmail.com';
 
-    <section class="page active" id="inicio">
-      <div class="welcome">
-        <h1>Bem-vinda à sua loja! ♡</h1>
-        <p>Gerencie a CHARMGLOW OFC em um só lugar.</p>
-      </div>
+const supabase = createClient(SUPABASE_URL,SUPABASE_KEY,{
+ auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}
+});
 
-      <div class="stats">
-        <div class="card">
-          <div class="stat-icon">🛍</div>
-          <div class="stat-label">Total de pedidos</div>
-          <div class="stat-value">—</div>
-        </div>
-        <div class="card">
-          <div class="stat-icon">💰</div>
-          <div class="stat-label">Faturamento</div>
-          <div class="stat-value">—</div>
-        </div>
-        <div class="card">
-          <div class="stat-icon">📦</div>
-          <div class="stat-label">Produtos cadastrados</div>
-          <div class="stat-value">—</div>
-        </div>
-        <div class="card">
-          <div class="stat-icon">👥</div>
-          <div class="stat-label">Clientes</div>
-          <div class="stat-value">—</div>
-        </div>
-      </div>
+const login=document.getElementById('login');
+const app=document.getElementById('app');
+const form=document.getElementById('loginForm');
+const message=document.getElementById('message');
+const loginButton=document.getElementById('loginButton');
 
-      <div class="panel">
-        <h3>Atalhos administrativos</h3>
-        <div class="actions">
-          <button class="action" onclick="showPage('produtos')">
-            <strong>＋ Cadastrar produtos</strong>
-            <span>Adicionar novos itens à loja.</span>
-          </button>
-          <button class="action" onclick="showPage('pedidos')">
-            <strong>🛍 Ver pedidos</strong>
-            <span>Acompanhar as compras.</span>
-          </button>
-          <button class="action" onclick="showPage('estoque')">
-            <strong>📦 Controlar estoque</strong>
-            <span>Gerenciar quantidades.</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="panel">
-        <h3>Pedidos recentes</h3>
-        <div class="empty">
-          Seus pedidos aparecerão aqui quando conectarmos o banco de dados.
-        </div>
-      </div>
-    </section>
-
-    <section class="page" id="produtos">
-      <div class="welcome">
-        <h1>Produtos ♡</h1>
-        <p>Gerencie sua vitrine.</p>
-      </div>
-      <div class="panel">
-        <h3>Cadastro de produtos</h3>
-        <p>Vamos adicionar cadastro, preços, cores, tamanhos e galeria com várias fotos por produto nesta etapa.</p>
-        <div class="notice">A lista de produtos será carregada do Supabase depois da integração.</div>
-      </div>
-    </section>
-
-    <section class="page" id="pedidos">
-      <div class="welcome">
-        <h1>Pedidos</h1>
-        <p>Acompanhe as compras dos clientes.</p>
-      </div>
-      <div class="panel">
-        <h3>Todos os pedidos</h3>
-        <div class="empty">Os pedidos reais aparecerão aqui após a integração.</div>
-      </div>
-    </section>
-
-    <section class="page" id="estoque">
-      <div class="welcome">
-        <h1>Estoque</h1>
-        <p>Controle seus produtos e variações.</p>
-      </div>
-      <div class="panel">
-        <h3>Controle de estoque</h3>
-        <div class="empty">As quantidades por cor e tamanho serão exibidas aqui.</div>
-      </div>
-    </section>
-
-    <section class="page" id="clientes">
-      <div class="welcome">
-        <h1>Clientes</h1>
-        <p>Informações e histórico de compras.</p>
-      </div>
-      <div class="panel">
-        <h3>Lista de clientes</h3>
-        <div class="empty">Os clientes cadastrados aparecerão aqui.</div>
-      </div>
-    </section>
-
-    <section class="page" id="relatorios">
-      <div class="welcome">
-        <h1>Relatórios</h1>
-        <p>Acompanhe o desempenho da sua loja.</p>
-      </div>
-      <div class="panel">
-        <h3>Resumo financeiro</h3>
-        <div class="empty">Os relatórios serão alimentados pelos pedidos reais.</div>
-      </div>
-    </section>
-
-  </div>
-</main>
-</div>
-
-<nav class="mobile-nav">
-  <button class="active" data-page="inicio"><span>🏠</span>Início</button>
-  <button data-page="produtos"><span>📦</span>Produtos</button>
-  <button data-page="pedidos"><span>🛍</span>Pedidos</button>
-  <button data-page="estoque"><span>🏷</span>Estoque</button>
-</nav>
-
-<script>
-function showPage(page){
-  document.querySelectorAll('.page').forEach(p=>{
-    p.classList.remove('active');
-  });
-  document.getElementById(page).classList.add('active');
-
-  document.querySelectorAll('[data-page]').forEach(b=>{
-    b.classList.toggle('active',b.dataset.page===page);
-  });
-
-  const names={
-    inicio:'Visão geral',
-    produtos:'Produtos',
-    pedidos:'Pedidos',
-    estoque:'Estoque',
-    clientes:'Clientes',
-    relatorios:'Relatórios'
-  };
-  document.getElementById('pageTitle').textContent=names[page];
-  window.scrollTo(0,0);
+function showLogin(){
+ app.style.display='none';
+ login.style.display='grid';
+ document.getElementById('password').value='';
 }
 
-document.querySelectorAll('[data-page]').forEach(button=>{
-  button.addEventListener('click',()=>{
-    showPage(button.dataset.page);
-  });
+function showApp(){
+ login.style.display='none';
+ app.style.display='block';
+}
+
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ message.textContent='';
+ const email=document.getElementById('email').value.trim().toLowerCase();
+ const password=document.getElementById('password').value;
+ if(email!==ADMIN_EMAIL){
+  message.textContent='E-mail não autorizado.';
+  return;
+ }
+ loginButton.disabled=true;
+ loginButton.textContent='Verificando...';
+ try{
+  const {data,error}=await supabase.auth.signInWithPassword({email,password});
+  if(error) throw error;
+  if(data.user.email.toLowerCase()!==ADMIN_EMAIL){
+   await supabase.auth.signOut({scope:'local'});
+   throw new Error('Conta não autorizada.');
+  }
+  showApp();
+ }catch(err){
+  message.textContent='Não foi possível entrar. Confira seu e-mail e senha.';
+ }finally{
+  loginButton.disabled=false;
+  loginButton.textContent='Entrar no painel';
+ }
 });
+
+document.getElementById('logoutButton').addEventListener('click',async()=>{
+ await supabase.auth.signOut({scope:'local'});
+ showLogin();
+});
+
+function navigate(page){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(page).classList.add('active');
+ document.querySelectorAll('[data-page]').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===page);
+ });
+ window.scrollTo(0,0);
+}
+
+document.querySelectorAll('[data-page]').forEach(b=>{
+ b.addEventListener('click',()=>navigate(b.dataset.page));
+});
+
+showLogin();
 </script>
 </body>
 </html>
