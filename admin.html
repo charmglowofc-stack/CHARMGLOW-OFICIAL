@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHARMGLOW OFC | Administração</title>
+<style>
+:root {
+  --pink:#b8798e;
+  --pink-light:#f8edf1;
+  --dark:#33262c;
+  --muted:#8c7d83;
+  --white:#fff;
+  --bg:#faf8f9;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+}
+button{font:inherit;cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+  width:245px;
+  background:white;
+  border-right:1px solid #eee;
+  padding:28px 17px;
+  flex-shrink:0;
+}
+.brand{
+  text-align:center;
+  font-family:Georgia,serif;
+  font-size:21px;
+  letter-spacing:2px;
+  color:var(--pink);
+  padding:12px 0 30px;
+}
+.nav button{
+  width:100%;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  border:0;
+  background:transparent;
+  color:#76666d;
+  padding:14px;
+  margin:4px 0;
+  border-radius:9px;
+  text-align:left;
+}
+.nav button.active,.nav button:hover{
+  background:var(--pink-light);
+  color:#995e74;
+}
+.main{flex:1;min-width:0}
+.topbar{
+  background:white;
+  padding:19px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #eee;
+  gap:12px;
+}
+.topbar h2{margin:0;font-size:19px}
+.admin{font-size:13px;color:var(--muted)}
+.content{padding:30px;max-width:1400px;margin:auto}
+.welcome{margin-bottom:26px}
+.welcome h1{font-family:Georgia,serif;font-size:29px;margin:0 0 8px}
+.welcome p{color:var(--muted);margin:0}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  margin-bottom:25px;
+}
+.card{
+  background:white;
+  border:1px solid #f0e9ec;
+  border-radius:13px;
+  padding:21px;
+  min-width:0;
+}
+.stat-label{font-size:13px;color:var(--muted)}
+.stat-value{font-size:27px;font-weight:bold;margin-top:12px}
+.stat-icon{font-size:23px;margin-bottom:12px}
+.panel{
+  background:white;
+  border:1px solid #f0e9ec;
+  border-radius:13px;
+  padding:22px;
+  margin-bottom:20px;
+}
+.panel h3{margin:0 0 17px;font-size:17px}
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:35px 10px;
+  line-height:1.7;
+}
+.actions{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+.action{
+  padding:18px;
+  border:1px solid #eee;
+  background:#fff;
+  border-radius:10px;
+  text-align:left;
+  color:var(--dark);
+}
+.action:hover{border-color:var(--pink);background:var(--pink-light)}
+.action strong{display:block;margin-bottom:7px}
+.action span{font-size:12px;color:var(--muted)}
+.page{display:none}
+.page.active{display:block}
+.primary{
+  background:var(--pink);
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:12px 17px;
+}
+.mobile-nav{display:none}
+.notice{
+  background:var(--pink-light);
+  padding:14px;
+  border-radius:9px;
+  color:#865568;
+  font-size:13px;
+  line-height:1.6;
+}
+@media(max-width:950px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  .layout{display:block}
+  .sidebar{display:none}
+  .topbar{padding:16px}
+  .content{padding:18px 14px 95px}
+  .welcome h1{font-size:24px}
+  .stats{gap:10px}
+  .card{padding:15px}
+  .stat-value{font-size:22px}
+  .actions{grid-template-columns:1fr}
+  .mobile-nav{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    background:white;
+    border-top:1px solid #eee;
+    padding:9px 4px calc(9px + env(safe-area-inset-bottom));
+    z-index:10;
+  }
+  .mobile-nav button{
+    border:0;
+    background:white;
+    color:#796871;
+    font-size:11px;
+    padding:8px 2px;
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    align-items:center;
+  }
+  .mobile-nav button.active{color:var(--pink)}
+  .mobile-nav span{font-size:19px}
+  .admin{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="brand">CHARMGLOW OFC</div>
+  <nav class="nav">
+    <button class="active" data-page="inicio">🏠 Visão geral</button>
+    <button data-page="produtos">📦 Produtos</button>
+    <button data-page="pedidos">🛍 Pedidos</button>
+    <button data-page="estoque">🏷 Estoque</button>
+    <button data-page="clientes">👥 Clientes</button>
+    <button data-page="relatorios">📊 Relatórios</button>
+  </nav>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <h2 id="pageTitle">Visão geral</h2>
+    <div class="admin">👑 Administração</div>
+  </header>
+
+  <div class="content">
+
+    <section class="page active" id="inicio">
+      <div class="welcome">
+        <h1>Bem-vinda à sua loja! ♡</h1>
+        <p>Gerencie a CHARMGLOW OFC em um só lugar.</p>
+      </div>
+
+      <div class="stats">
+        <div class="card">
+          <div class="stat-icon">🛍</div>
+          <div class="stat-label">Total de pedidos</div>
+          <div class="stat-value">—</div>
+        </div>
+        <div class="card">
+          <div class="stat-icon">💰</div>
+          <div class="stat-label">Faturamento</div>
+          <div class="stat-value">—</div>
+        </div>
+        <div class="card">
+          <div class="stat-icon">📦</div>
+          <div class="stat-label">Produtos cadastrados</div>
+          <div class="stat-value">—</div>
+        </div>
+        <div class="card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-label">Clientes</div>
+          <div class="stat-value">—</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Atalhos administrativos</h3>
+        <div class="actions">
+          <button class="action" onclick="showPage('produtos')">
+            <strong>＋ Cadastrar produtos</strong>
+            <span>Adicionar novos itens à loja.</span>
+          </button>
+          <button class="action" onclick="showPage('pedidos')">
+            <strong>🛍 Ver pedidos</strong>
+            <span>Acompanhar as compras.</span>
+          </button>
+          <button class="action" onclick="showPage('estoque')">
+            <strong>📦 Controlar estoque</strong>
+            <span>Gerenciar quantidades.</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Pedidos recentes</h3>
+        <div class="empty">
+          Seus pedidos aparecerão aqui quando conectarmos o banco de dados.
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="produtos">
+      <div class="welcome">
+        <h1>Produtos ♡</h1>
+        <p>Gerencie sua vitrine.</p>
+      </div>
+      <div class="panel">
+        <h3>Cadastro de produtos</h3>
+        <p>Vamos adicionar cadastro, preços, cores, tamanhos e galeria com várias fotos por produto nesta etapa.</p>
+        <div class="notice">A lista de produtos será carregada do Supabase depois da integração.</div>
+      </div>
+    </section>
+
+    <section class="page" id="pedidos">
+      <div class="welcome">
+        <h1>Pedidos</h1>
+        <p>Acompanhe as compras dos clientes.</p>
+      </div>
+      <div class="panel">
+        <h3>Todos os pedidos</h3>
+        <div class="empty">Os pedidos reais aparecerão aqui após a integração.</div>
+      </div>
+    </section>
+
+    <section class="page" id="estoque">
+      <div class="welcome">
+        <h1>Estoque</h1>
+        <p>Controle seus produtos e variações.</p>
+      </div>
+      <div class="panel">
+        <h3>Controle de estoque</h3>
+        <div class="empty">As quantidades por cor e tamanho serão exibidas aqui.</div>
+      </div>
+    </section>
+
+    <section class="page" id="clientes">
+      <div class="welcome">
+        <h1>Clientes</h1>
+        <p>Informações e histórico de compras.</p>
+      </div>
+      <div class="panel">
+        <h3>Lista de clientes</h3>
+        <div class="empty">Os clientes cadastrados aparecerão aqui.</div>
+      </div>
+    </section>
+
+    <section class="page" id="relatorios">
+      <div class="welcome">
+        <h1>Relatórios</h1>
+        <p>Acompanhe o desempenho da sua loja.</p>
+      </div>
+      <div class="panel">
+        <h3>Resumo financeiro</h3>
+        <div class="empty">Os relatórios serão alimentados pelos pedidos reais.</div>
+      </div>
+    </section>
+
+  </div>
+</main>
+</div>
+
+<nav class="mobile-nav">
+  <button class="active" data-page="inicio"><span>🏠</span>Início</button>
+  <button data-page="produtos"><span>📦</span>Produtos</button>
+  <button data-page="pedidos"><span>🛍</span>Pedidos</button>
+  <button data-page="estoque"><span>🏷</span>Estoque</button>
+</nav>
+
+<script>
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('active');
+  });
+  document.getElementById(page).classList.add('active');
+
+  document.querySelectorAll('[data-page]').forEach(b=>{
+    b.classList.toggle('active',b.dataset.page===page);
+  });
+
+  const names={
+    inicio:'Visão geral',
+    produtos:'Produtos',
+    pedidos:'Pedidos',
+    estoque:'Estoque',
+    clientes:'Clientes',
+    relatorios:'Relatórios'
+  };
+  document.getElementById('pageTitle').textContent=names[page];
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll('[data-page]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    showPage(button.dataset.page);
+  });
+});
+</script>
+</body>
+</html>
