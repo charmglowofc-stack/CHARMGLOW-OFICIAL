@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHARMGLOW OFC | Sua loja</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#fff;color:#292323}
+header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.logo{font-family:Georgia,serif;font-size:25px;letter-spacing:3px;color:#a46c78}
+header button,.buy{background:#a46c78;color:white;border:0;padding:12px 19px;border-radius:5px;cursor:pointer}
+.hero{background:#f7edef;text-align:center;padding:85px 20px}
+.hero h1{font-family:Georgia,serif;font-size:42px;color:#865564;margin-bottom:15px}
+.hero p{color:#715e62;margin-bottom:25px}
+.hero a{background:#a46c78;color:white;padding:14px 25px;text-decoration:none;border-radius:4px}
+section{padding:55px 6%}
+h2{text-align:center;font-family:Georgia,serif;font-size:30px;margin-bottom:30px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.product{border:1px solid #eee;border-radius:8px;overflow:hidden;text-align:center;padding-bottom:20px}
+.photo{height:230px;background:#f5e9ec;display:flex;align-items:center;justify-content:center;color:#a46c78;font-size:14px}
+.product h3{margin:17px 5px 8px}
+.price{color:#a46c78;font-weight:bold;margin-bottom:14px}
+footer{text-align:center;background:#f7edef;padding:35px 15px;color:#765d64}
+#cart{position:fixed;right:20px;bottom:20px;z-index:5}
+#cart button{background:#a46c78;color:white;border:0;padding:16px 22px;border-radius:30px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">CHARMGLOW OFC</div>
+<button onclick="alert('Em breve: sua área de produtos!')">Minha conta</button>
+</header>
+
+<div class="hero">
+<h1>Seu brilho, sua essência.</h1>
+<p>Descubra produtos escolhidos especialmente para você.</p>
+<a href="#produtos">VER PRODUTOS</a>
+</div>
+
+<section id="produtos">
+<h2>Nossa coleção</h2>
+<div class="products" id="products">
+<div class="product">
+<div class="photo">Foto do produto</div>
+<h3>Seus produtos aparecerão aqui</h3>
+<div class="price">Em breve</div>
+</div>
+</div>
+</section>
+
+<div id="cart">
+<button onclick="finalizar()">🛍 Finalizar pelo WhatsApp</button>
+</div>
+
+<footer>
+<p>CHARMGLOW OFC</p>
+<p>Elegância, beleza e personalidade.</p>
+<p>© 2026 - Todos os direitos reservados.</p>
+</footer>
+
+<script>
+function finalizar(){
+window.open('https://wa.me/5575981870506','_blank');
+}
+</script>
+</body>
+</html>
