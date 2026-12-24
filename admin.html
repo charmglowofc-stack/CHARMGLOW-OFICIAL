@@ -1,277 +1,111 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CHARMGLOW OFC | ADM</title>
+<title>CHARMGLOW OFC | Administração</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#faf7f8;color:#382b31;font-family:Arial,sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-#login{min-height:100vh;display:grid;place-items:center;padding:20px}
-.login-card,.panel,.card{background:white;border:1px solid #eee4e9;border-radius:14px;padding:20px}
-.login-card{width:100%;max-width:390px;padding:30px}
-.logo{text-align:center;color:#ad7187;font:26px Georgia}
-label{display:block;font-size:13px;margin:14px 0 6px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #e6dce0;border-radius:8px;background:white}
-.primary{background:#ad7187;color:white;border:0;padding:13px;border-radius:8px}
-#login .primary{width:100%;margin-top:20px}
-#message{color:#a23e53;font-size:13px}
-#app{display:none}
-header{height:65px;background:white;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
-.brand{font:22px Georgia;color:#ad7187}
-.logout{background:white;border:1px solid #eadde2;padding:9px;border-radius:8px}
-.layout{display:flex;min-height:calc(100vh - 65px)}
-aside{width:220px;background:white;padding:15px}
-nav button{display:block;width:100%;text-align:left;padding:13px;border:0;background:white;border-radius:8px;color:#71616a;margin-bottom:5px}
-nav button.active{background:#f8edf1;color:#a4677d}
-main{flex:1;min-width:0;padding:25px}
-.page{display:none}
-.page.active{display:block}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.card span{color:#897982;font-size:13px}
-.card strong{display:block;font-size:24px;margin-top:10px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.panel{margin-top:18px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.row>*{flex:1}
-.small{font-size:12px;color:#887780}
-table{width:100%;border-collapse:collapse}
-td,th{padding:10px;border-bottom:1px solid #eee;text-align:left}
-.table-wrap{overflow-x:auto}
+:root{--pink:#ad7187;--pink2:#f8edf1;--ink:#382b31;--muted:#897982;--line:#eee4e9;--bg:#faf7f8;--red:#b84c5b;--green:#397b60}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card,.panel,.card{background:#fff;border:1px solid var(--line);border-radius:14px}
+.login-card{width:100%;max-width:400px;padding:30px;box-shadow:0 12px 40px #00000008}.logo,.brand{font:25px Georgia;color:var(--pink);letter-spacing:1.5px}.logo{text-align:center}.login-card>p{text-align:center;color:var(--muted);font-size:14px}
+label{display:block;font-size:13px;margin:14px 0 6px}input,textarea,select{width:100%;padding:11px 12px;border:1px solid #e5d9df;border-radius:8px;background:#fff;color:var(--ink);outline-color:var(--pink)}textarea{resize:vertical}
+.primary,.secondary,.danger,.logout{border:0;border-radius:8px;padding:11px 14px}.primary{background:var(--pink);color:white}.secondary{background:var(--pink2);color:#92566d}.danger{background:#fff0f1;color:var(--red)}.logout{background:white;border:1px solid var(--line);color:#92566d}
+#login .primary{width:100%;margin-top:20px}#message{color:var(--red);font-size:13px;min-height:16px}
+#app{display:none}header{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:4}.brand{font-size:21px}
+.layout{display:flex;min-height:calc(100vh - 66px)}aside{width:225px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);padding:18px 12px}
+nav button.navbtn{display:block;width:100%;text-align:left;padding:13px;border:0;background:white;border-radius:8px;color:#71616a;margin:3px 0}nav button.navbtn.active,nav button.navbtn:hover{background:var(--pink2);color:#9d6078}
+main{flex:1;min-width:0;padding:26px;max-width:1500px;margin:0 auto;width:100%}.page{display:none}.page.active{display:block}h1{font:29px Georgia;margin:0 0 7px}.sub,.muted,.small{color:var(--muted);font-size:13px}.sub{margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{padding:17px}.card span{font-size:13px;color:var(--muted)}.card strong{display:block;font-size:24px;margin-top:10px}
+.panel{padding:19px;margin:16px 0}.panel h3{margin:0 0 14px;font-size:17px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{padding:9px 12px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}th{color:var(--muted);font-weight:600}.empty{text-align:center;color:var(--muted);padding:22px}.status{display:inline-block;padding:4px 8px;border-radius:20px;background:var(--pink2);color:#92566d;font-size:11px}
+.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.hidden{display:none!important}.variant-row{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.variant-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr .8fr auto;gap:8px;align-items:end}.notice{padding:12px;background:#fff8e9;border:1px solid #f1e2bf;border-radius:8px;color:#765b2b;font-size:13px;line-height:1.5}
 #mobileNav{display:none}
-@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){
- header{padding:0 12px}
- .brand{font-size:17px}
- .layout{display:block}
- aside{display:none}
- main{padding:18px 12px 95px}
- .grid{grid-template-columns:1fr}
- #mobileNav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #eee;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}
- #mobileNav button{text-align:center;font-size:11px;padding:8px 2px}
-}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.variant-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){header{height:60px;padding:0 12px}.brand{font-size:17px}.layout{display:block}aside{display:none}main{padding:18px 12px 105px}h1{font-size:25px}.grid,.grid3{grid-template-columns:1fr}.card{padding:13px}.card strong{font-size:21px}#mobileNav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:5}#mobileNav button{border:0;background:white;color:#796b72;text-align:center;font-size:10px;padding:7px 1px}#mobileNav button.active{color:var(--pink)}}
 </style>
 </head>
 <body>
 <section id="login">
  <form class="login-card" id="loginForm">
-  <div class="logo">CHARMGLOW OFC</div>
-  <p style="text-align:center;color:#897780">Painel administrativo</p>
-  <label>E-mail</label>
-  <input id="email" type="email" required autocomplete="username">
-  <label>Senha</label>
-  <input id="password" type="password" required autocomplete="current-password">
-  <button class="primary" id="loginButton">Entrar no painel</button>
-  <p id="message"></p>
+  <div class="logo">CHARMGLOW OFC</div><p>Painel administrativo</p>
+  <label for="email">E-mail</label><input id="email" type="email" required autocomplete="username" value="">
+  <label for="password">Senha</label><input id="password" type="password" required autocomplete="current-password">
+  <button class="primary" id="loginButton">Entrar no painel</button><p id="message" role="alert"></p>
  </form>
 </section>
-
 <section id="app">
-<header>
- <div class="brand">CHARMGLOW OFC</div>
- <button class="logout" id="logoutButton">Sair da conta</button>
-</header>
+<header><div class="brand">CHARMGLOW OFC</div><button class="logout" id="logoutButton">Sair da conta</button></header>
 <div class="layout">
 <aside><nav id="desktopNav">
- <button class="active" data-page="inicio">🏠 Visão geral</button>
- <button data-page="produtos">📦 Produtos</button>
- <button data-page="pedidos">🛍 Pedidos</button>
- <button data-page="estoque">🏷 Estoque</button>
- <button data-page="categorias">🗂 Categorias</button>
- <button data-page="relatorios">📊 Relatórios</button>
+<button class="navbtn active" data-page="inicio">🏠 Visão geral</button><button class="navbtn" data-page="produtos">📦 Produtos</button><button class="navbtn" data-page="pedidos">🛍 Pedidos</button><button class="navbtn" data-page="estoque">🏷 Estoque</button><button class="navbtn" data-page="categorias">🗂 Categorias</button><button class="navbtn" data-page="relatorios">📊 Relatórios</button><button class="navbtn" data-page="configuracoes">⚙️ Configurações</button>
 </nav></aside>
 <main>
-<section class="page active" id="inicio">
- <h1>Bem-vinda! ♡</h1>
- <p class="small">Administração da sua loja.</p>
- <div class="cards">
-  <div class="card"><span>Pedidos</span><strong id="totalOrders">—</strong></div>
-  <div class="card"><span>Produtos</span><strong id="totalProducts">—</strong></div>
-  <div class="card"><span>Faturamento</span><strong id="revenue">—</strong></div>
-  <div class="card"><span>Clientes</span><strong id="totalCustomers">—</strong></div>
- </div>
- <div class="panel"><h3>Pedidos recentes</h3><div id="recentOrders">Carregando...</div></div>
+<section class="page active" id="inicio"><h1>Bem-vinda! ♡</h1><p class="sub">Resumo da sua loja.</p>
+<div class="cards"><div class="card"><span>Total de pedidos</span><strong id="totalOrders">—</strong></div><div class="card"><span>Produtos</span><strong id="totalProducts">—</strong></div><div class="card"><span>Faturamento registrado</span><strong id="revenue">—</strong></div><div class="card"><span>Clientes identificados</span><strong id="totalCustomers">—</strong></div></div>
+<div class="panel"><h3>Pedidos recentes</h3><div id="recentOrders" class="muted">Carregando...</div></div></section>
+<section class="page" id="categorias"><h1>Categorias</h1><p class="sub">Crie e organize as categorias que aparecem na loja.</p>
+<div class="panel"><h3 id="categoryFormTitle">Nova categoria</h3><form id="categoryForm"><input type="hidden" id="categoryId"><label>Nome da categoria</label><input id="categoryName" placeholder="Ex.: Brincos, Roupas, Produtos de cabelo..." required maxlength="80"><div class="form-actions"><button class="primary" type="submit">Salvar categoria</button><button class="secondary hidden" type="button" id="cancelCategory">Cancelar edição</button></div><p id="categoryMessage" class="small"></p></form></div>
+<div class="panel"><h3>Categorias cadastradas</h3><div id="categoryList" class="table-wrap">Carregando...</div></div></section>
+<section class="page" id="produtos"><h1>Produtos</h1><p class="sub">Cadastro, fotos, preços, variações e duplicação.</p>
+<div class="panel"><h3 id="productFormTitle">Cadastrar produto</h3><form id="productForm"><input type="hidden" id="productId">
+<div class="grid"><div><label>Nome do produto</label><input id="productName" required maxlength="140"></div><div><label>Categoria</label><select id="productCategory"><option value="">Sem categoria</option></select></div></div>
+<label>Descrição</label><textarea id="productDescription" rows="3"></textarea>
+<div class="grid3"><div><label>Preço (R$)</label><input id="productPrice" type="number" min="0" step=".01" required></div><div><label>Preço promocional (R$)</label><input id="productSale" type="number" min="0" step=".01"></div><div><label>Produto ativo?</label><select id="productActive"><option value="true">Sim</option><option value="false">Não</option></select></div></div>
+<label><input id="productAdult" type="checkbox" style="width:auto"> Produto adulto</label>
+<div class="panel" style="margin:16px 0 0;padding:14px"><h3>Variações e estoque</h3><p class="small">Cadastre cada combinação. Ex.: brinco rosa com estoque 40 e brinco verde com estoque 60. Para roupa, informe o tamanho ou uma faixa como 38 ao 40 no campo tamanho.</p><div id="variantsEditor"></div><button type="button" class="secondary" id="addVariant">+ Adicionar cor/tamanho</button></div>
+<div class="notice" style="margin-top:14px">As fotos usam o Supabase Storage. Antes de ativar o envio, configure o nome exato do bucket na constante STORAGE_BUCKET no início do JavaScript. As tabelas de fotos já previstas são product_images e variant_images.</div>
+<div class="form-actions"><button class="primary" type="submit" id="saveProductButton">Salvar produto</button><button class="secondary hidden" type="button" id="cancelProduct">Cancelar edição</button></div><p id="productMessage" class="small"></p></form></div>
+<div class="panel"><h3>Produtos cadastrados</h3><div id="productList" class="table-wrap">Carregando...</div></div></section>
+<section class="page" id="pedidos"><h1>Pedidos</h1><p class="sub">Consulte compras e atualize o andamento.</p><div class="panel"><div id="ordersList" class="table-wrap">Carregando...</div></div></section>
+<section class="page" id="estoque"><h1>Estoque</h1><p class="sub">Quantidade por cor e tamanho.</p><div class="panel"><div id="stockList" class="table-wrap">Carregando...</div></div></section>
+<section class="page" id="relatorios"><h1>Relatórios</h1><p class="sub">Resumo de vendas com os dados existentes.</p><div id="reportContent" class="panel">Carregando...</div></section>
+<section class="page" id="configuracoes"><h1>Configurações</h1><p class="sub">Dados de contato e mensagens do WhatsApp.</p><div class="panel"><form id="settingsForm"><label>Número do WhatsApp (com DDI e DDD)</label><input id="whatsappNumber" placeholder="5575981870506" required><label>Mensagem de boas-vindas</label><textarea id="welcomeMessage" rows="2"></textarea><label>Mensagem do pedido</label><textarea id="orderMessage" rows="3"></textarea><button class="primary" type="submit" style="margin-top:14px">Salvar configurações</button><p id="settingsMessage" class="small"></p></form></div></section>
+</main></div>
+<nav id="mobileNav"><button class="navbtn active" data-page="inicio">🏠<br>Início</button><button class="navbtn" data-page="produtos">📦<br>Produtos</button><button class="navbtn" data-page="pedidos">🛍<br>Pedidos</button><button class="navbtn" data-page="estoque">🏷<br>Estoque</button><button class="navbtn" data-page="categorias">🗂<br>Categorias</button><button class="navbtn" data-page="relatorios">📊<br>Relatórios</button></nav>
 </section>
-
-<section class="page" id="produtos">
- <h1>Produtos</h1>
- <p class="small">Cadastro e gerenciamento.</p>
- <div class="panel">
-  <h3>Novo produto</h3>
-  <form id="productForm">
-   <label>Nome</label><input id="productName" required>
-   <label>Descrição</label><textarea id="productDescription" rows="3"></textarea>
-   <div class="grid">
-    <div><label>Preço</label><input id="productPrice" type="number" min="0" step=".01" required></div>
-    <div><label>Preço promocional</label><input id="productSale" type="number" min="0" step=".01"></div>
-   </div>
-   <label>Categoria</label><select id="productCategory"><option value="">Selecione</option></select>
-   <label>Fotos do produto</label><input id="productFiles" type="file" accept="image/*" multiple>
-   <p class="small">As variações de cor, tamanho e estoque serão cadastradas na próxima etapa, após conferirmos as permissões e o armazenamento.</p>
-   <button class="primary" type="submit">Salvar produto</button>
-   <p id="productMessage" class="small"></p>
-  </form>
- </div>
- <div class="panel"><h3>Produtos cadastrados</h3><div id="productList">Carregando...</div></div>
-</section>
-
-<section class="page" id="pedidos">
- <h1>Pedidos</h1><div class="panel" id="ordersList">Carregando...</div>
-</section>
-<section class="page" id="estoque">
- <h1>Estoque</h1><div class="panel" id="stockList">Carregando...</div>
-</section>
-<section class="page" id="categorias">
- <h1>Categorias</h1>
- <div class="panel"><p>Cadastro de categorias será conectado após conferirmos as colunas e permissões da tabela categories.</p></div>
-</section>
-<section class="page" id="relatorios">
- <h1>Relatórios</h1><div class="panel" id="reportContent">Carregando...</div>
-</section>
-</main>
-</div>
-<nav id="mobileNav">
- <button class="active" data-page="inicio">🏠<br>Início</button>
- <button data-page="produtos">📦<br>Produtos</button>
- <button data-page="pedidos">🛍<br>Pedidos</button>
- <button data-page="estoque">🏷<br>Estoque</button>
-</nav>
-</section>
-
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
-
-const URL='https://midaswvhuhgxqchhmscc.supabase.co';
-const KEY='sb_publishable_dJOJutXiiAs-Oq8CN5wmLw_RKgJ0ANz';
+const SUPABASE_URL='https://midaswvhuhgxqchhmscc.supabase.co';
+const SUPABASE_KEY='sb_publishable_dJOJutXiiAs-Oq8CN5wmLw_RKgJ0ANz';
 const ADMIN_EMAIL='charmglow@gmail.com';
-
-const supabase=createClient(URL,KEY,{
- auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}
-});
-
-const $=id=>document.getElementById(id);
-const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-
-function showLogin(){
- $('app').style.display='none';
- $('login').style.display='grid';
- $('password').value='';
-}
-function showApp(){
- $('login').style.display='none';
- $('app').style.display='block';
- loadDashboard();
- loadProducts();
- loadOrders();
- loadStock();
-}
-$('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();
- $('message').textContent='';
- const email=$('email').value.trim().toLowerCase();
- if(email!==ADMIN_EMAIL){$('message').textContent='E-mail não autorizado.';return;}
- $('loginButton').disabled=true;
- try{
-  const {data,error}=await supabase.auth.signInWithPassword({
-   email,password:$('password').value
-  });
-  if(error)throw error;
-  const {data:profile,error:profileError}=await supabase
-   .from('admin_profiles').select('user_id,role')
-   .eq('user_id',data.user.id).maybeSingle();
-  if(profileError)throw profileError;
-  if(!profile || !['admin','owner'].includes(profile.role.toLowerCase())){
-   await supabase.auth.signOut({scope:'local'});
-   throw new Error('Perfil administrativo não autorizado.');
-  }
-  showApp();
- }catch(err){
-  $('message').textContent='Não foi possível entrar. Confira o acesso e o perfil administrativo.';
- }finally{$('loginButton').disabled=false;}
-});
-$('logoutButton').addEventListener('click',async()=>{
- await supabase.auth.signOut({scope:'local'});
- showLogin();
-});
-
-function navigate(page){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- $(page).classList.add('active');
- document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- window.scrollTo(0,0);
-}
+// Preencha com o nome EXATO do bucket criado em Supabase > Storage.
+// Exemplo apenas ilustrativo: não use até confirmar o nome do seu bucket.
+const STORAGE_BUCKET='';
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id), money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let categories=[],products=[],variantDraft=[];
+function msg(id,t){$(id).textContent=t}
+function showLogin(){ $('app').style.display='none';$('login').style.display='grid';$('password').value='';}
+function showApp(){ $('login').style.display='none';$('app').style.display='block';refreshAll();}
+function navigate(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo(0,0);}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
-
-async function loadDashboard(){
- const [orders,products]=await Promise.all([
-  supabase.from('orders').select('id,total,customer_user_id'),
-  supabase.from('products').select('id,price')
- ]);
- if(orders.error||products.error)return;
- $('totalOrders').textContent=orders.data.length;
- $('totalProducts').textContent=products.data.length;
- $('revenue').textContent=money(orders.data.reduce((s,o)=>s+Number(o.total||0),0));
- $('totalCustomers').textContent=new Set(orders.data.map(o=>o.customer_user_id).filter(Boolean)).size;
- $('recentOrders').innerHTML=orders.data.slice(-5).reverse().map(o=>
-  `<p>Pedido ${safe(o.id)} — ${money(o.total)}</p>`
- ).join('')||'Nenhum pedido encontrado.';
- $('reportContent').textContent='Faturamento registrado: '+money(orders.data.reduce((s,o)=>s+Number(o.total||0),0));
-}
-function safe(v){
- return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-async function loadProducts(){
- const {data,error}=await supabase.from('products')
-  .select('id,name,price,sale_price,is_active').order('created_at',{ascending:false});
- if(error){$('productList').textContent='Não foi possível carregar produtos.';return;}
- $('productList').innerHTML=data.map(p=>
-  `<p>${safe(p.name)} — ${money(p.sale_price??p.price)} — ${p.is_active?'Ativo':'Inativo'}</p>`
- ).join('')||'Nenhum produto cadastrado.';
- const {data:cats}=await supabase.from('categories').select('id,name').order('name');
- if(cats)$('productCategory').innerHTML='<option value="">Sem categoria</option>'+
-  cats.map(c=>`<option value="${safe(c.id)}">${safe(c.name)}</option>`).join('');
-}
-async function loadOrders(){
- const {data,error}=await supabase.from('orders')
-  .select('order_number,customer_name,total,order_status,payment_status,created_at')
-  .order('created_at',{ascending:false}).limit(50);
- if(error){$('ordersList').textContent='Não foi possível carregar pedidos.';return;}
- $('ordersList').innerHTML=data.map(o=>
-  `<p>Pedido #${safe(o.order_number)} · ${safe(o.customer_name)} · ${money(o.total)} · ${safe(o.order_status)}</p>`
- ).join('')||'Nenhum pedido.';
-}
-async function loadStock(){
- const {data,error}=await supabase.from('product_variants')
-  .select('color,size,stock_quantity,is_active,products(name)');
- if(error){$('stockList').textContent='Não foi possível carregar estoque.';return;}
- $('stockList').innerHTML=data.map(v=>
-  `<p>${safe(v.products?.name)} · ${safe(v.color)} · ${safe(v.size)} · Estoque: ${v.stock_quantity}</p>`
- ).join('')||'Nenhuma variação cadastrada.';
-}
-$('productForm').addEventListener('submit',async e=>{
- e.preventDefault();
- $('productMessage').textContent='Salvando...';
- const name=$('productName').value.trim();
- const slug=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now().toString(36);
- const payload={
-  name,slug,
-  description:$('productDescription').value.trim()||null,
-  price:Number($('productPrice').value),
-  sale_price:$('productSale').value?Number($('productSale').value):null,
-  category_id:$('productCategory').value||null,
-  is_active:true,is_adult:false
- };
- const {data,error}=await supabase.from('products').insert(payload).select('id').single();
- if(error){$('productMessage').textContent='Erro ao salvar. Verifique as permissões do banco.';return;}
- $('productMessage').textContent='Produto cadastrado! ID: '+data.id+'. As fotos serão conectadas na próxima etapa.';
- $('productForm').reset();
- await loadProducts();
- await loadDashboard();
-});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();msg('message','');let email=$('email').value.trim().toLowerCase();if(email!==ADMIN_EMAIL){msg('message','E-mail não autorizado.');return;}$('loginButton').disabled=true;$('loginButton').textContent='Verificando...';try{let {data,error}=await supabase.auth.signInWithPassword({email,password:$('password').value});if(error)throw error;let {data:p,error:pe}=await supabase.from('admin_profiles').select('user_id,role').eq('user_id',data.user.id).maybeSingle();if(pe)throw pe;if(!p||!['admin','owner'].includes(String(p.role).toLowerCase()))throw new Error('Perfil administrativo não autorizado.');showApp();}catch(err){await supabase.auth.signOut({scope:'local'});msg('message','Não foi possível entrar. Confira senha e perfil administrativo.');}finally{$('loginButton').disabled=false;$('loginButton').textContent='Entrar no painel';}});
+$('logoutButton').addEventListener('click',async()=>{await supabase.auth.signOut();showLogin();});
+async function refreshAll(){await Promise.all([loadDashboard(),loadCategories(),loadProducts(),loadOrders(),loadStock(),loadSettings()]);}
+async function loadDashboard(){let [o,p]=await Promise.all([supabase.from('orders').select('id,total,customer_user_id,order_number,customer_name,created_at').order('created_at',{ascending:false}),supabase.from('products').select('id')]);if(o.error||p.error){msg('recentOrders','Erro ao carregar indicadores. Confira as permissões RLS.');return;} $('totalOrders').textContent=o.data.length;$('totalProducts').textContent=p.data.length;$('revenue').textContent=money(o.data.reduce((s,x)=>s+Number(x.total||0),0));$('totalCustomers').textContent=new Set(o.data.map(x=>x.customer_user_id).filter(Boolean)).size;$('recentOrders').innerHTML=o.data.slice(0,5).map(x=>`<p>Pedido #${safe(x.order_number)} · ${safe(x.customer_name)} · ${money(x.total)}</p>`).join('')||'<div class="empty">Nenhum pedido ainda.</div>';}
+async function loadCategories(){let {data,error}=await supabase.from('categories').select('id,name,slug,is_active,sort_order').order('sort_order').order('name');if(error){$('categoryList').textContent='Erro ao carregar categorias. Confira RLS.';return;}categories=data||[];$('productCategory').innerHTML='<option value="">Sem categoria</option>'+categories.filter(c=>c.is_active).map(c=>`<option value="${safe(c.id)}">${safe(c.name)}</option>`).join('');$('categoryList').innerHTML=categories.length?`<table><thead><tr><th>Categoria</th><th>Ordem</th><th>Status</th><th>Ações</th></tr></thead><tbody>${categories.map(c=>`<tr><td>${safe(c.name)}</td><td>${c.sort_order}</td><td>${c.is_active?'Ativa':'Inativa'}</td><td><button class="secondary" data-edit-cat="${c.id}">Editar</button> <button class="danger" data-toggle-cat="${c.id}" data-active="${c.is_active}">${c.is_active?'Desativar':'Ativar'}</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhuma categoria cadastrada.</div>';}
+$('categoryForm').addEventListener('submit',async e=>{e.preventDefault();let id=$('categoryId').value,name=$('categoryName').value.trim(),slug=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');let payload={name,slug,is_active:true,sort_order:categories.length};let q=id?supabase.from('categories').update({name,slug}).eq('id',id):supabase.from('categories').insert(payload);let {error}=await q;if(error){msg('categoryMessage','Erro ao salvar categoria: '+error.message);return;}msg('categoryMessage','Categoria salva!');resetCategory();await loadCategories();});
+function resetCategory(){$('categoryForm').reset();$('categoryId').value='';$('categoryFormTitle').textContent='Nova categoria';$('cancelCategory').classList.add('hidden');}
+$('cancelCategory').onclick=resetCategory;
+$('categoryList').addEventListener('click',async e=>{let edit=e.target.dataset.editCat,toggle=e.target.dataset.toggleCat;if(edit){let c=categories.find(x=>x.id===edit);$('categoryId').value=c.id;$('categoryName').value=c.name;$('categoryFormTitle').textContent='Editar categoria';$('cancelCategory').classList.remove('hidden');window.scrollTo(0,0);}if(toggle){let c=categories.find(x=>x.id===toggle);let {error}=await supabase.from('categories').update({is_active:!c.is_active}).eq('id',toggle);if(error)alert('Erro: '+error.message);else loadCategories();}});
+function addVariant(v={}){let id='v'+Math.random().toString(36).slice(2);variantDraft.push({...v,_key:id});renderVariants();}
+function renderVariants(){$('variantsEditor').innerHTML=variantDraft.map((v,i)=>`<div class="variant-row" data-vrow="${v._key}"><div class="variant-grid"><div><label>Cor</label><input data-v="color" value="${safe(v.color||'')}" placeholder="Rosa, verde..."></div><div><label>Tamanho/faixa</label><input data-v="size" value="${safe(v.size||'')}" placeholder="Único ou 38 ao 40"></div><div><label>SKU (opcional)</label><input data-v="sku" value="${safe(v.sku||'')}" placeholder="Código"></div><div><label>Estoque</label><input data-v="stock" type="number" min="0" step="1" value="${Number(v.stock_quantity||0)}"></div><div><button type="button" class="danger" data-remove-v="${v._key}">Remover</button></div></div></div>`).join('');}
+$('addVariant').onclick=()=>addVariant();$('variantsEditor').addEventListener('click',e=>{let k=e.target.dataset.removeV;if(k){variantDraft=variantDraft.filter(v=>v._key!==k);renderVariants();}});
+function readVariants(){return [...$('variantsEditor').querySelectorAll('.variant-row')].map(el=>({color:el.querySelector('[data-v=color]').value.trim()||null,size:el.querySelector('[data-v=size]').value.trim()||null,sku:el.querySelector('[data-v=sku]').value.trim()||null,stock_quantity:Number(el.querySelector('[data-v=stock]').value||0)}));}
+function resetProduct(){$('productForm').reset();$('productId').value='';$('productActive').value='true';variantDraft=[];renderVariants();$('productFormTitle').textContent='Cadastrar produto';$('cancelProduct').classList.add('hidden');$('saveProductButton').textContent='Salvar produto';}
+$('cancelProduct').onclick=resetProduct;
+async function loadProducts(){let {data,error}=await supabase.from('products').select('id,name,description,category_id,price,sale_price,is_active,is_adult,created_at').order('created_at',{ascending:false});if(error){$('productList').textContent='Erro ao carregar produtos. Confira RLS.';return;}products=data||[];$('productList').innerHTML=products.length?`<table><thead><tr><th>Produto</th><th>Preço</th><th>Status</th><th>Ações</th></tr></thead><tbody>${products.map(p=>`<tr><td>${safe(p.name)}</td><td>${money(p.sale_price??p.price)}</td><td>${p.is_active?'Ativo':'Inativo'}</td><td><button class="secondary" data-edit-prod="${p.id}">Editar</button> <button class="secondary" data-duplicate-prod="${p.id}">Duplicar</button> <button class="danger" data-toggle-prod="${p.id}" data-active="${p.is_active}">${p.is_active?'Desativar':'Ativar'}</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum produto cadastrado.</div>';}
+$('productList').addEventListener('click',async e=>{let id=e.target.dataset.editProd||e.target.dataset.duplicateProd||e.target.dataset.toggleProd;if(!id)return;let p=products.find(x=>x.id===id);if(e.target.dataset.toggleProd){let {error}=await supabase.from('products').update({is_active:!p.is_active}).eq('id',id);if(error)alert(error.message);else loadProducts();return;}let {data:vs,error}=await supabase.from('product_variants').select('id,sku,color,size,stock_quantity,is_active').eq('product_id',id);if(error){alert('Não foi possível carregar as variações: '+error.message);return;}let duplicate=!!e.target.dataset.duplicateProd;$('productId').value=duplicate?'':p.id;$('productName').value=duplicate?p.name+' (cópia)':p.name;$('productDescription').value=p.description||'';$('productCategory').value=p.category_id||'';$('productPrice').value=p.price;$('productSale').value=p.sale_price??'';$('productActive').value=String(duplicate?false:p.is_active);$('productAdult').checked=!!p.is_adult;variantDraft=(vs||[]).map(v=>({color:v.color,size:v.size,sku:v.sku,stock_quantity:v.stock_quantity,_key:'v'+Math.random().toString(36).slice(2)}));renderVariants();$('productFormTitle').textContent=duplicate?'Duplicar produto':'Editar produto';$('cancelProduct').classList.remove('hidden');$('saveProductButton').textContent=duplicate?'Salvar cópia':'Salvar alterações';navigate('produtos');window.scrollTo(0,0);});
+$('productForm').addEventListener('submit',async e=>{e.preventDefault();msg('productMessage','Salvando produto e variações...');let id=$('productId').value,name=$('productName').value.trim(),slug=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now().toString(36);let payload={name,slug,description:$('productDescription').value.trim()||null,category_id:$('productCategory').value||null,price:Number($('productPrice').value),sale_price:$('productSale').value?Number($('productSale').value):null,is_active:$('productActive').value==='true',is_adult:$('productAdult').checked};let result=id?await supabase.from('products').update(payload).eq('id',id).select('id').single():await supabase.from('products').insert(payload).select('id').single();if(result.error){msg('productMessage','Erro no produto: '+result.error.message);return;}let productId=result.data.id;let vars=readVariants();if(id){let {error:delErr}=await supabase.from('product_variants').delete().eq('product_id',productId);if(delErr){msg('productMessage','Produto salvo, mas não foi possível substituir as variações: '+delErr.message);return;}}if(vars.length){let rows=vars.map(v=>({product_id:productId,sku:v.sku,color:v.color,size:v.size,stock_quantity:v.stock_quantity,is_active:true}));let {error:ve}=await supabase.from('product_variants').insert(rows);if(ve){msg('productMessage','Produto salvo, mas houve erro nas variações: '+ve.message);return;}}msg('productMessage','Produto e variações salvos com sucesso.');resetProduct();await Promise.all([loadProducts(),loadStock(),loadDashboard()]);});
+async function loadStock(){let {data,error}=await supabase.from('product_variants').select('id,sku,color,size,stock_quantity,is_active,products(name)').order('created_at',{ascending:false});if(error){$('stockList').textContent='Erro ao carregar estoque: '+error.message;return;}$('stockList').innerHTML=data?.length?`<table><thead><tr><th>Produto</th><th>Cor</th><th>Tamanho</th><th>SKU</th><th>Quantidade</th><th>Status</th></tr></thead><tbody>${data.map(v=>`<tr><td>${safe(v.products?.name)}</td><td>${safe(v.color||'—')}</td><td>${safe(v.size||'—')}</td><td>${safe(v.sku||'—')}</td><td>${v.stock_quantity}</td><td>${v.is_active?'Ativo':'Inativo'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhuma variação/estoque cadastrado.</div>';}
+async function loadOrders(){let {data,error}=await supabase.from('orders').select('id,order_number,customer_name,whatsapp,total,order_status,payment_status,created_at').order('created_at',{ascending:false}).limit(100);if(error){$('ordersList').textContent='Erro ao carregar pedidos: '+error.message;return;}$('ordersList').innerHTML=data?.length?`<table><thead><tr><th>Pedido</th><th>Cliente</th><th>Total</th><th>Pagamento</th><th>Status do pedido</th><th>Atualizar</th></tr></thead><tbody>${data.map(o=>`<tr><td>#${safe(o.order_number)}</td><td>${safe(o.customer_name)}</td><td>${money(o.total)}</td><td>${safe(o.payment_status)}</td><td>${safe(o.order_status)}</td><td><select data-order-status="${o.id}"><option value="pending">Pendente</option><option value="confirmed">Confirmado</option><option value="processing">Em preparação</option><option value="shipped">Enviado</option><option value="delivered">Entregue</option><option value="cancelled">Cancelado</option></select></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum pedido.</div>';for(let o of data||[]){let s=document.querySelector(`[data-order-status="${o.id}"]`);if(s)s.value=o.order_status||'pending';}}
+$('ordersList').addEventListener('change',async e=>{let id=e.target.dataset.orderStatus;if(!id)return;let {error}=await supabase.from('orders').update({order_status:e.target.value}).eq('id',id);if(error)alert('Não foi possível atualizar: '+error.message);else loadOrders();});
+async function loadSettings(){let {data,error}=await supabase.from('store_settings').select('id,whatsapp_number,welcome_message,order_message').limit(1).maybeSingle();if(error){msg('settingsMessage','Não foi possível carregar configurações.');return;}if(data){$('whatsappNumber').value=data.whatsapp_number||'';$('welcomeMessage').value=data.welcome_message||'';$('orderMessage').value=data.order_message||'';}}
+$('settingsForm').addEventListener('submit',async e=>{e.preventDefault();let payload={whatsapp_number:$('whatsappNumber').value.trim(),welcome_message:$('welcomeMessage').value.trim(),order_message:$('orderMessage').value.trim()};let {data:old,error:readErr}=await supabase.from('store_settings').select('id').limit(1).maybeSingle();if(readErr){msg('settingsMessage',readErr.message);return;}let q=old?supabase.from('store_settings').update(payload).eq('id',old.id):supabase.from('store_settings').insert({id:1,...payload});let {error}=await q;if(error)msg('settingsMessage','Erro ao salvar: '+error.message);else msg('settingsMessage','Configurações salvas!');});
+async function loadReports(){let {data,error}=await supabase.from('orders').select('total,payment_status,order_status,created_at');if(error){$('reportContent').textContent='Erro ao gerar relatório: '+error.message;return;}let total=(data||[]).reduce((s,o)=>s+Number(o.total||0),0),paid=(data||[]).filter(o=>String(o.payment_status).toLowerCase()==='paid').reduce((s,o)=>s+Number(o.total||0),0);$('reportContent').innerHTML=`<div class="cards"><div class="card"><span>Pedidos no período disponível</span><strong>${data.length}</strong></div><div class="card"><span>Valor total dos pedidos</span><strong>${money(total)}</strong></div><div class="card"><span>Valor marcado como pago</span><strong>${money(paid)}</strong></div><div class="card"><span>Ticket médio</span><strong>${money(data.length?total/data.length:0)}</strong></div></div><p class="small">Relatório calculado com os registros existentes na tabela orders. O status de pagamento considerado como pago é exatamente "paid".</p>`;}
+const oldRefresh=refreshAll;refreshAll=async()=>{await oldRefresh();await loadReports();};
 showLogin();
 </script>
-</body>
-</html>
+</body></html>
