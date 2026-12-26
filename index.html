@@ -4,228 +4,360 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#581d35">
+<meta name="theme-color" content="#461b30">
 <title>CHARMGLOW OFC | Boutique</title>
 
 <style>
 :root{
- --wine:#581d35;
- --wine2:#793b53;
- --gold:#bd9a61;
- --champagne:#f5eee5;
- --cream:#fcfaf7;
- --text:#403139;
- --muted:#897b7e;
- --line:#e9dfd8;
+ --wine:#461b30;
+ --wine2:#71384e;
+ --gold:#bd9b69;
+ --champ:#f1e8dc;
+ --cream:#faf8f5;
+ --white:#fff;
+ --text:#342831;
+ --muted:#897c81;
+ --line:#e9e1dc;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--text);font-family:Georgia,serif}
+body{margin:0;background:var(--cream);color:var(--text);font-family:Arial,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
+a{color:inherit;text-decoration:none}
 button:disabled{opacity:.5;cursor:not-allowed}
-.topbar{background:white;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
-.header{max-width:1300px;margin:auto;min-height:78px;padding:10px 22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-.menu-button,.cart-button{background:none;border:0;color:var(--wine);font-size:23px}
-.logo-area{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:var(--wine)}
-.logo-area img{width:65px;height:57px;object-fit:contain}
-.logo-area span{font-size:15px;letter-spacing:3px;text-align:center}
-.logo-area small{display:block;font:10px Arial;letter-spacing:4px;color:var(--gold);margin-top:5px}
-.header-right{display:flex;align-items:center;justify-content:flex-end;gap:12px}
-#languageSelect{max-width:125px;padding:9px 5px;border:1px solid var(--line);background:white;color:var(--wine);font:11px Arial;border-radius:4px}
-nav{display:none;text-align:center;padding:15px;background:white;border-top:1px solid var(--line)}
-nav.open{display:block}
-nav a{display:inline-block;text-decoration:none;color:var(--wine);font:11px Arial;letter-spacing:1px;margin:8px 17px}
-.hero{max-width:1300px;margin:25px auto;background:var(--champagne);display:grid;grid-template-columns:1fr 1fr;min-height:510px}
-.hero-copy{padding:65px 9%;display:flex;flex-direction:column;justify-content:center}
-.eyebrow{font:11px Arial;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
-.hero h1{font-size:clamp(40px,5vw,65px);font-weight:400;line-height:1.1;color:var(--wine);margin:22px 0}
-.hero p{font-size:15px;line-height:1.9;color:#76666a}
-.gold-line{width:55px;height:1px;background:var(--gold);margin:20px 0}
-.button{display:inline-block;background:var(--wine);color:white;border:1px solid var(--wine);padding:15px 25px;text-decoration:none;font:11px Arial;letter-spacing:2px}
-.button:hover{background:var(--gold);border-color:var(--gold)}
-.hero-image{height:510px;overflow:hidden;background:#eee4df;display:flex;align-items:center;justify-content:center}
-.hero-image img{width:100%;height:100%;object-fit:contain}
-.section{max-width:1250px;margin:70px auto;padding:0 22px}
-.section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:36px;font-weight:400;color:var(--wine);margin:14px 0}
-.section-title p{font-size:14px;color:var(--muted)}
-.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-bottom:28px}
-.filters button{border:1px solid var(--line);background:white;color:var(--wine);padding:10px 19px;border-radius:30px;font:12px Arial}
+
+.top{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.header{
+ max-width:1400px;margin:auto;padding:12px 25px;
+ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:15px;
+}
+.header-left,.header-right{display:flex;align-items:center;gap:17px}
+.header-right{justify-content:flex-end}
+.icon-btn{background:none;border:0;color:var(--wine);font-size:23px}
+.brand{text-align:center;color:var(--wine)}
+.brand-mark{
+ width:43px;height:43px;border:1px solid var(--gold);
+ border-radius:50%;display:grid;place-items:center;margin:auto;
+ font:italic 22px Georgia;color:var(--wine);
+}
+.brand-name{font:12px Georgia;letter-spacing:3px;margin-top:5px}
+.brand-sub{font:8px Arial;letter-spacing:4px;color:var(--gold);margin-top:4px}
+#language{max-width:135px;padding:9px;border:1px solid var(--line);background:white;color:var(--wine);font-size:11px}
+.cart-count{background:var(--wine);color:white;border-radius:50%;padding:3px 6px;font-size:10px}
+.desktop-links{text-align:center;padding:13px;border-top:1px solid #f2eeeb}
+.desktop-links a{font-size:10px;letter-spacing:2px;color:var(--wine);margin:0 18px}
+.desktop-links a:hover{color:var(--gold)}
+
+.drawer-bg,.modal-bg{display:none;position:fixed;inset:0;background:#160c12a8;z-index:60}
+.drawer-bg.show,.modal-bg.show{display:block}
+.drawer{background:white;width:min(330px,85vw);height:100%;padding:25px;position:relative}
+.drawer h2{font:24px Georgia;color:var(--wine);margin:35px 0}
+.drawer a{display:block;padding:16px 0;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:1px}
+.close{position:absolute;right:20px;top:15px;border:0;background:none;font-size:28px;color:var(--wine)}
+
+.hero{
+ max-width:1400px;margin:25px auto;padding:70px 7%;
+ min-height:490px;background:var(--wine);
+ color:white;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;
+ overflow:hidden;position:relative;
+}
+.hero:after{
+ content:"CG";position:absolute;right:7%;top:30px;
+ font:italic 210px Georgia;color:#ffffff0a;pointer-events:none;
+}
+.hero-copy{position:relative;z-index:2}
+.eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold)}
+.hero h1{font:normal clamp(42px,5vw,70px)/1.08 Georgia;margin:25px 0}
+.hero p{font:14px/1.9 Arial;color:#e8dce0;max-width:450px}
+.gold-line{height:1px;width:65px;background:var(--gold);margin:22px 0}
+.btn{
+ display:inline-block;background:var(--gold);border:1px solid var(--gold);
+ color:var(--wine);padding:15px 25px;font-size:10px;letter-spacing:2px;
+ font-weight:bold;
+}
+.btn:hover{background:transparent;color:white}
+.hero-art{position:relative;z-index:1;display:flex;align-items:center;justify-content:center}
+.art-circle{
+ width:min(330px,75vw);aspect-ratio:1;border:1px solid #bd9b6980;
+ border-radius:50%;display:flex;align-items:center;justify-content:center;
+ position:relative;background:radial-gradient(circle,#79445a 0%,#461b30 70%);
+}
+.art-circle:before{content:"";position:absolute;inset:17px;border:1px solid #bd9b6960;border-radius:50%}
+.art-logo{font:italic 100px Georgia;color:var(--gold)}
+.art-caption{position:absolute;bottom:35px;font:9px Arial;letter-spacing:4px;color:#e8d4b2}
+
+.section{max-width:1300px;margin:75px auto;padding:0 25px}
+.section-heading{text-align:center;margin-bottom:35px}
+.section-heading span{font-size:10px;letter-spacing:4px;color:var(--gold)}
+.section-heading h2{font:normal 37px Georgia;color:var(--wine);margin:15px 0}
+.section-heading p{font:13px Arial;color:var(--muted)}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.category{
+ min-height:125px;background:var(--champ);display:flex;align-items:center;
+ justify-content:center;flex-direction:column;text-align:center;
+ border:1px solid #e9ded1;color:var(--wine);gap:12px;
+}
+.category-symbol{font:30px Georgia;color:var(--gold)}
+.category strong{font:12px Arial;letter-spacing:2px;font-weight:normal}
+
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:white;border:1px solid var(--line);padding:10px 15px;color:var(--wine);font-size:11px}
 .filters button.active{background:var(--wine);color:white}
-.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.product{background:white;border:1px solid var(--line);cursor:pointer;min-width:0;transition:.2s}
-.product:hover{transform:translateY(-4px);box-shadow:0 8px 25px #581d3510}
-.product-image{display:block;width:100%;height:270px;object-fit:cover;background:var(--champagne)}
+.search{padding:11px 13px;border:1px solid var(--line);background:white;min-width:220px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.product{background:white;border:1px solid var(--line);min-width:0;cursor:pointer;transition:.2s}
+.product:hover{transform:translateY(-4px);box-shadow:0 8px 25px #461b3010}
+.product-photo{height:260px;width:100%;object-fit:cover;background:var(--champ);display:block}
 .product-info{padding:16px}
-.product-info h3{font-size:16px;font-weight:400;margin:0 0 12px}
-.price{font-size:19px;color:var(--wine)}
-.old-price{text-decoration:line-through;color:#9b8b8b;font-size:12px;margin-right:7px}
-.product-info small{display:block;font:10px Arial;letter-spacing:1px;color:var(--gold);margin-top:13px}
-.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.product-info h3{font:16px Georgia;color:var(--wine);font-weight:normal;margin:0 0 12px}
+.product-price{color:var(--wine);font-size:16px;font-weight:bold}
+.old-price{font-size:12px;color:#9b8c8e;text-decoration:line-through;margin-right:7px;font-weight:normal}
+.product-info small{display:block;color:var(--gold);font-size:9px;letter-spacing:2px;margin-top:13px}
+
+.promo{background:var(--champ);padding:45px 20px;text-align:center}
+.promo h2{font:35px Georgia;color:var(--wine);font-weight:normal}
+.promo p{font-size:13px;color:var(--muted);line-height:1.8}
+
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .benefit{background:white;border:1px solid var(--line);text-align:center;padding:25px 12px}
-.benefit .symbol{font-size:26px;color:var(--gold)}
-.benefit h3{font-size:16px;font-weight:400;color:var(--wine)}
-.benefit p{font:12px Arial;color:var(--muted);line-height:1.6}
-footer{background:var(--wine);color:white;text-align:center;padding:40px 20px}
-footer img{width:85px;height:65px;object-fit:contain}
-footer p{font:12px Arial;line-height:1.8}
-.whatsapp{position:fixed;right:18px;bottom:20px;z-index:25;background:#238b55;color:white;text-decoration:none;padding:14px 19px;border-radius:40px;font:13px Arial;box-shadow:0 5px 18px #0002}
-.count{font:11px Arial;background:var(--wine);color:white;padding:3px 7px;border-radius:20px}
-.overlay{display:none;position:fixed;inset:0;background:#160b10bd;z-index:50;overflow-y:auto;padding:12px}
-.overlay.show{display:flex;justify-content:center;align-items:flex-start}
-.modal{position:relative;background:var(--cream);width:min(950px,100%);padding:30px;margin:auto}
-.close{position:absolute;right:12px;top:8px;background:none;border:0;color:var(--wine);font-size:30px}
-.detail{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding-top:20px}
-.detail-main{width:100%;height:390px;object-fit:contain;background:var(--champagne)}
-.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.thumbs img{width:65px;height:65px;object-fit:cover;border:1px solid var(--line);cursor:pointer}
-.detail h2{font-size:30px;font-weight:400;color:var(--wine)}
-.detail-description{font-size:14px;line-height:1.9;color:var(--muted)}
-.detail-price{font-size:25px;color:var(--wine);margin:20px 0}
-.field{margin:15px 0}
-.field label{display:block;font:12px Arial;color:var(--muted);margin-bottom:7px}
-.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);background:white;color:var(--text)}
-.field textarea{min-height:85px}
-.quantity{display:flex;align-items:center;gap:13px}
-.quantity button{width:35px;height:35px;border:1px solid var(--line);background:white;color:var(--wine)}
-.reviews{border-top:1px solid var(--line);margin-top:30px;padding-top:20px}
-.reviews h3{font-weight:400;color:var(--wine)}
-.review{border-bottom:1px solid var(--line);padding:13px 0}
+.benefit span{font:30px Georgia;color:var(--gold)}
+.benefit h3{font:16px Georgia;color:var(--wine);font-weight:normal}
+.benefit p{font-size:11px;color:var(--muted);line-height:1.7}
+
+footer{background:var(--wine);color:white;text-align:center;padding:45px 20px}
+footer .brand-mark{color:var(--gold);margin-bottom:12px}
+footer p{font-size:11px;line-height:1.9;color:#e5d9dd}
+
+.whatsapp{
+ position:fixed;bottom:20px;right:20px;background:#238b55;color:white;
+ border-radius:40px;padding:15px 20px;font-size:12px;z-index:40;
+ box-shadow:0 4px 20px #0002;
+}
+
+.modal-bg{overflow-y:auto;padding:15px}
+.modal{
+ position:relative;background:var(--cream);max-width:850px;
+ margin:30px auto;padding:30px;width:100%;
+}
+.modal h2{font:30px Georgia;color:var(--wine);font-weight:normal}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.detail-image{width:100%;height:370px;object-fit:contain;background:var(--champ)}
+.thumbnails{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.thumbnails img{width:60px;height:60px;object-fit:cover;cursor:pointer;border:1px solid var(--line)}
+.field{margin:16px 0}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}
+.field input,.field select,.field textarea{
+ width:100%;padding:12px;border:1px solid var(--line);background:white;
+}
+.field textarea{min-height:80px}
+.detail-description{font-size:13px;line-height:1.9;color:var(--muted)}
+.stock-info{font-size:11px;color:var(--wine);margin:12px 0}
+.quantity{display:flex;align-items:center;gap:12px}
+.quantity button{border:1px solid var(--line);background:white;width:34px;height:34px}
+.modal .btn{width:100%;text-align:center;cursor:pointer}
+.reviews{border-top:1px solid var(--line);margin-top:30px;padding-top:15px}
+.review{border-bottom:1px solid var(--line);padding:12px 0}
 .stars{color:var(--gold);letter-spacing:3px}
-.review p,.muted{font:12px Arial;color:var(--muted);line-height:1.8}
-.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font:13px Arial}
-@media(max-width:900px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.benefits{grid-template-columns:repeat(2,1fr)}.hero{margin:15px}}
-@media(max-width:600px){
- .header{padding:8px;min-height:67px;grid-template-columns:30px 1fr auto}
- .logo-area img{width:42px;height:43px}
- .logo-area span{font-size:11px;letter-spacing:1px}
- .logo-area small{font-size:8px;letter-spacing:2px}
- .header-right{gap:5px}
- #languageSelect{max-width:95px;font-size:10px}
- .hero{grid-template-columns:1fr;margin:10px}
- .hero-copy{padding:35px 23px}
- .hero-image{height:370px}
- .section{margin:48px auto;padding:0 11px}
- .products{gap:10px}
- .product-image{height:185px}
+.review p{font-size:12px;line-height:1.8;color:var(--muted)}
+
+.cart-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line);font-size:12px}
+.cart-row button{background:none;border:0;color:var(--wine);font-size:20px}
+.notice{font-size:12px;color:var(--muted);line-height:1.7;margin:15px 0}
+@media(max-width:900px){
+ .products{grid-template-columns:repeat(3,1fr)}
+ .hero{margin:15px}
+}
+@media(max-width:650px){
+ .header{padding:10px;grid-template-columns:35px 1fr auto;gap:4px}
+ .header-left,.header-right{gap:6px}
+ .brand-mark{width:35px;height:35px;font-size:19px}
+ .brand-name{font-size:10px;letter-spacing:2px}
+ .brand-sub{font-size:7px;letter-spacing:2px}
+ #language{max-width:85px;font-size:9px;padding:7px 3px}
+ .desktop-links{display:none}
+ .hero{margin:10px;grid-template-columns:1fr;padding:42px 24px;gap:30px}
+ .hero-art{padding:5px}
+ .art-circle{width:220px}
+ .art-logo{font-size:75px}
+ .hero h1{font-size:43px}
+ .section{margin:48px auto;padding:0 12px}
+ .section-heading h2{font-size:30px}
+ .category-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+ .category{min-height:105px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product-photo{height:180px}
  .product-info{padding:10px}
  .product-info h3{font-size:14px}
- .benefit{padding:16px 7px}
- .detail{grid-template-columns:1fr;gap:15px}
- .detail-main{height:280px}
- .modal{padding:23px 13px}
- .overlay{padding:7px}
+ .benefits{grid-template-columns:repeat(2,1fr)}
+ .detail-grid{grid-template-columns:1fr}
+ .detail-image{height:270px}
+ .modal{padding:25px 15px;margin:10px auto}
+ .search{width:100%}
+ .toolbar{align-items:stretch}
+ .whatsapp{right:12px;bottom:12px;padding:13px}
 }
 </style>
 </head>
 
 <body>
 
-<header class="topbar">
+<header class="top">
  <div class="header">
-  <button class="menu-button" id="menuButton" aria-label="Menu">☰</button>
+  <div class="header-left">
+   <button class="icon-btn" id="menuOpen" aria-label="Abrir menu">☰</button>
+  </div>
 
-  <a class="logo-area" href="#inicio">
-   <img src="./assets/logo.png" alt="CHARMGLOW OFC">
-   <span>CHARMGLOW OFC<small>BOUTIQUE</small></span>
+  <a class="brand" href="#inicio">
+   <div class="brand-mark">CG</div>
+   <div class="brand-name">CHARMGLOW OFC</div>
+   <div class="brand-sub">BOUTIQUE</div>
   </a>
 
   <div class="header-right">
-   <select id="languageSelect" aria-label="Idioma">
-    <option value="pt">🇧🇷 Português</option>
-    <option value="en">🇺🇸 English</option>
-    <option value="es">🇪🇸 Español</option>
-    <option value="fr">🇫🇷 Français</option>
-    <option value="de">🇩🇪 Deutsch</option>
-    <option value="it">🇮🇹 Italiano</option>
-    <option value="ja">🇯🇵 日本語</option>
-    <option value="zh">🇨🇳 中文</option>
-    <option value="ko">🇰🇷 한국어</option>
-    <option value="ar">🇸🇦 العربية</option>
-    <option value="ru">🇷🇺 Русский</option>
-    <option value="hi">🇮🇳 हिन्दी</option>
-    <option value="nl">🇳🇱 Nederlands</option>
-    <option value="tr">🇹🇷 Türkçe</option>
-    <option value="pl">🇵🇱 Polski</option>
+   <select id="language" aria-label="Idioma">
+    <option value="pt">🇧🇷 PT</option>
+    <option value="en">🇺🇸 EN</option>
+    <option value="es">🇪🇸 ES</option>
+    <option value="fr">🇫🇷 FR</option>
+    <option value="de">🇩🇪 DE</option>
+    <option value="it">🇮🇹 IT</option>
+    <option value="ja">🇯🇵 JA</option>
+    <option value="zh">🇨🇳 ZH</option>
+    <option value="ko">🇰🇷 KO</option>
+    <option value="ar">🇸🇦 AR</option>
+    <option value="ru">🇷🇺 RU</option>
+    <option value="hi">🇮🇳 HI</option>
+    <option value="nl">🇳🇱 NL</option>
+    <option value="tr">🇹🇷 TR</option>
+    <option value="pl">🇵🇱 PL</option>
    </select>
-   <button class="cart-button" id="openCart" aria-label="Carrinho">
-    ♡ <span class="count" id="cartCount">0</span>
-   </button>
+   <button class="icon-btn" id="cartOpen" aria-label="Carrinho">🛍 <span class="cart-count" id="cartCount">0</span></button>
   </div>
  </div>
 
- <nav id="menu">
+ <div class="desktop-links">
   <a href="#inicio" data-t="home">INÍCIO</a>
+  <a href="#categorias" data-t="categories">CATEGORIAS</a>
   <a href="#colecao" data-t="collection">COLEÇÃO</a>
-  <a href="#beneficios" data-t="benefits">BENEFÍCIOS</a>
+  <a href="#promocoes" data-t="offers">OFERTAS</a>
   <a href="#rodape" data-t="contact">CONTATO</a>
- </nav>
+ </div>
 </header>
 
+<div class="drawer-bg" id="drawerBg">
+ <aside class="drawer">
+  <button class="close" id="menuClose">×</button>
+  <h2>CHARMGLOW OFC</h2>
+  <a href="#inicio" data-t="home">Início</a>
+  <a href="#categorias" data-t="categories">Categorias</a>
+  <a href="#colecao" data-t="collection">Coleção</a>
+  <a href="#promocoes" data-t="offers">Ofertas</a>
+  <a href="#rodape" data-t="contact">Contato</a>
+  <a href="https://wa.me/5575981870506" target="_blank">WhatsApp</a>
+ </aside>
+</div>
+
+<main>
 <section class="hero" id="inicio">
  <div class="hero-copy">
-  <span class="eyebrow">CHARMGLOW OFC · BOUTIQUE</span>
+  <span class="eyebrow">CHARMGLOW OFC · LIFESTYLE BOUTIQUE</span>
   <div class="gold-line"></div>
-  <h1 data-t="heroTitle">Seu brilho,<br>sua essência.</h1>
-  <p data-t="heroText">Elegância, beleza e personalidade em cada detalhe. Descubra uma seleção especial feita para você.</p>
-  <a href="#colecao" class="button" data-t="discover">DESCOBRIR COLEÇÃO</a>
+  <h1 data-t="heroTitle">Sua beleza.<br>Seu estilo.<br>Sua essência.</h1>
+  <p data-t="heroText">Descubra uma coleção especial de produtos selecionados para expressar sua personalidade.</p>
+  <div style="margin-top:25px">
+   <a href="#colecao" class="btn" data-t="shopNow">COMPRAR AGORA</a>
+  </div>
  </div>
- <div class="hero-image">
-  <img src="./assets/modelo.png" alt="Modelo original CHARMGLOW OFC">
+ <div class="hero-art">
+  <div class="art-circle">
+   <div class="art-logo">CG</div>
+   <div class="art-caption">CHARMGLOW OFC</div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="categorias">
+ <div class="section-heading">
+  <span>CURADORIA ESPECIAL</span>
+  <h2 data-t="categories">Categorias</h2>
+  <p data-t="categoryText">Explore nossas seleções.</p>
+ </div>
+ <div class="category-grid" id="categoryCards">
+  <div class="category"><span class="category-symbol">✧</span><strong>ACESSÓRIOS</strong></div>
+  <div class="category"><span class="category-symbol">◇</span><strong>BELEZA</strong></div>
+  <div class="category"><span class="category-symbol">♡</span><strong>MODA</strong></div>
+  <div class="category"><span class="category-symbol">❀</span><strong>CUIDADOS</strong></div>
  </div>
 </section>
 
 <section class="section" id="colecao">
- <div class="section-title">
-  <span class="eyebrow">ESCOLHAS ESPECIAIS</span>
-  <h2 data-t="collectionTitle">Nossa coleção</h2>
+ <div class="section-heading">
+  <span>CHARMGLOW SELECTION</span>
+  <h2 data-t="collection">Nossa coleção</h2>
   <p data-t="collectionText">Encontre o detalhe que combina com você.</p>
  </div>
- <div class="filters" id="filters">
-  <button class="active" data-category="all" data-t="all">Todos</button>
+ <div class="toolbar">
+  <div class="filters" id="filters">
+   <button class="active" data-category="all" data-t="all">Todos</button>
+  </div>
+  <input class="search" id="search" type="search" placeholder="Pesquisar produtos...">
  </div>
  <div class="products" id="products">
-  <p class="muted" data-t="loading">Carregando coleção...</p>
+  <p data-t="loading">Carregando produtos...</p>
  </div>
- <p id="errorMessage" class="muted" hidden></p>
+ <p id="errorMessage" class="notice" hidden></p>
 </section>
 
-<section class="section" id="beneficios">
- <div class="section-title">
-  <span class="eyebrow">NOSSO COMPROMISSO</span>
-  <h2 data-t="benefitTitle">Uma experiência especial</h2>
+<section class="promo" id="promocoes">
+ <span class="eyebrow">CHARMGLOW OFC</span>
+ <h2 data-t="promoTitle">Um detalhe muda tudo.</h2>
+ <p data-t="promoText">Descubra peças e produtos que combinam com sua essência.</p>
+ <a href="#colecao" class="btn" data-t="discover">DESCOBRIR</a>
+</section>
+
+<section class="section">
+ <div class="section-heading">
+  <span>EXPERIÊNCIA CHARMGLOW</span>
+  <h2 data-t="benefitsTitle">Comprar com tranquilidade</h2>
  </div>
  <div class="benefits">
-  <div class="benefit"><div class="symbol">♡</div><h3 data-t="delivery">Entrega nacional</h3><p data-t="deliveryText">Enviamos para todo o Brasil.</p></div>
-  <div class="benefit"><div class="symbol">♢</div><h3 data-t="secure">Compra segura</h3><p data-t="secureText">Atendimento com cuidado e atenção.</p></div>
-  <div class="benefit"><div class="symbol">✧</div><h3 data-t="payment">Pagamento facilitado</h3><p data-t="paymentText">Consulte as opções disponíveis.</p></div>
-  <div class="benefit"><div class="symbol">☏</div><h3 data-t="support">Atendimento especial</h3><p data-t="supportText">Estamos aqui para ajudar.</p></div>
+  <div class="benefit"><span>♡</span><h3 data-t="delivery">Entrega para todo o Brasil</h3><p data-t="deliveryText">Receba seus produtos onde estiver.</p></div>
+  <div class="benefit"><span>◇</span><h3 data-t="secure">Compra segura</h3><p data-t="secureText">Atendimento com cuidado e atenção.</p></div>
+  <div class="benefit"><span>✧</span><h3 data-t="payment">Pagamento facilitado</h3><p data-t="paymentText">Consulte as opções disponíveis.</p></div>
+  <div class="benefit"><span>☏</span><h3 data-t="support">Atendimento especializado</h3><p data-t="supportText">Estamos aqui para ajudar.</p></div>
  </div>
 </section>
+</main>
 
 <footer id="rodape">
- <img src="./assets/logo.png" alt="CHARMGLOW OFC">
- <p>CHARMGLOW OFC</p>
+ <div class="brand-mark">CG</div>
+ <div class="brand-name" style="color:white">CHARMGLOW OFC</div>
  <p data-t="footerText">Elegância, beleza e personalidade.</p>
- <p>© 2026 · Todos os direitos reservados.</p>
+ <p>© 2026 CHARMGLOW OFC · Todos os direitos reservados.</p>
 </footer>
 
-<a class="whatsapp" href="https://wa.me/5575981870506" target="_blank" rel="noopener">WhatsApp ♡</a>
+<a class="whatsapp" href="https://wa.me/5575981870506" target="_blank" rel="noopener">☏ WhatsApp</a>
 
-<div class="overlay" id="productOverlay">
+<div class="modal-bg" id="productBg">
  <div class="modal">
-  <button class="close" data-close="productOverlay">×</button>
+  <button class="close" data-close="productBg">×</button>
   <div id="productDetail"></div>
  </div>
 </div>
 
-<div class="overlay" id="cartOverlay">
+<div class="modal-bg" id="cartBg">
  <div class="modal" style="max-width:600px">
-  <button class="close" data-close="cartOverlay">×</button>
-  <h2 style="font-weight:400;color:var(--wine)" data-t="myCart">Meu carrinho</h2>
+  <button class="close" data-close="cartBg">×</button>
+  <h2 data-t="myCart">Meu carrinho</h2>
   <div id="cartItems"></div>
-  <h3 id="cartTotal"></h3>
-  <button class="button" id="checkout" data-t="checkout">FINALIZAR PELO WHATSAPP</button>
+  <h3 id="cartTotal" style="color:var(--wine)"></h3>
+  <form id="checkoutForm">
+   <div class="field"><label data-t="customerName">Nome completo</label><input id="customerName" required></div>
+   <div class="field"><label data-t="customerPhone">Telefone</label><input id="customerPhone" type="tel" required></div>
+   <div class="field"><label data-t="customerAddress">Endereço de entrega</label><textarea id="customerAddress" required></textarea></div>
+   <button class="btn" style="width:100%" data-t="checkout">FINALIZAR PELO WHATSAPP</button>
+  </form>
  </div>
 </div>
 
@@ -242,49 +374,108 @@ const $=id=>document.getElementById(id);
 const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 
 const translations={
- pt:{home:'INÍCIO',collection:'COLEÇÃO',benefits:'BENEFÍCIOS',contact:'CONTATO',heroTitle:'Seu brilho, sua essência.',heroText:'Elegância, beleza e personalidade em cada detalhe. Descubra uma seleção especial feita para você.',discover:'DESCOBRIR COLEÇÃO',collectionTitle:'Nossa coleção',collectionText:'Encontre o detalhe que combina com você.',all:'Todos',loading:'Carregando coleção...',benefitTitle:'Uma experiência especial',delivery:'Entrega nacional',deliveryText:'Enviamos para todo o Brasil.',secure:'Compra segura',secureText:'Atendimento com cuidado e atenção.',payment:'Pagamento facilitado',paymentText:'Consulte as opções disponíveis.',support:'Atendimento especial',supportText:'Estamos aqui para ajudar.',footerText:'Elegância, beleza e personalidade.',myCart:'Meu carrinho',checkout:'FINALIZAR PELO WHATSAPP',details:'VER DETALHES',add:'ADICIONAR AO CARRINHO',chooseColor:'Escolha uma cor',chooseSize:'Escolha um tamanho',quantity:'Quantidade',reviews:'Avaliações de clientes',reviewTitle:'Deixe sua avaliação',name:'Seu nome',rating:'Nota',comment:'Comentário',send:'ENVIAR AVALIAÇÃO',empty:'Seu carrinho está vazio.',total:'Total:',stock:'Estoque disponível:',choose:'Selecione as opções para consultar a disponibilidade.',noProducts:'Nenhum produto disponível nesta categoria.',firstReview:'Seja a primeira pessoa a avaliar este produto!',thanks:'Avaliação recebida! Obrigada. Ela aguarda aprovação.',reviewError:'Não foi possível enviar sua avaliação.'},
- en:{home:'HOME',collection:'COLLECTION',benefits:'BENEFITS',contact:'CONTACT',heroTitle:'Your glow, your essence.',heroText:'Elegance, beauty and personality in every detail. Discover a special selection made for you.',discover:'DISCOVER COLLECTION',collectionTitle:'Our collection',collectionText:'Find the detail that suits you.',all:'All',loading:'Loading collection...',benefitTitle:'A special experience',delivery:'Nationwide delivery',deliveryText:'We ship throughout Brazil.',secure:'Secure shopping',secureText:'Careful and attentive service.',payment:'Easy payment',paymentText:'Check available options.',support:'Special assistance',supportText:'We are here to help.',footerText:'Elegance, beauty and personality.',myCart:'My cart',checkout:'CHECK OUT ON WHATSAPP',details:'VIEW DETAILS',add:'ADD TO CART',chooseColor:'Choose a color',chooseSize:'Choose a size',quantity:'Quantity',reviews:'Customer reviews',reviewTitle:'Leave your review',name:'Your name',rating:'Rating',comment:'Comment',send:'SUBMIT REVIEW',empty:'Your cart is empty.',total:'Total:',stock:'Available stock:',choose:'Select options to check availability.',noProducts:'No products available in this category.',firstReview:'Be the first to review this product!',thanks:'Review received! Thank you. It is awaiting approval.',reviewError:'Could not submit your review.'},
- es:{home:'INICIO',collection:'COLECCIÓN',benefits:'BENEFICIOS',contact:'CONTACTO',heroTitle:'Tu brillo, tu esencia.',heroText:'Elegancia, belleza y personalidad en cada detalle. Descubre una selección especial para ti.',discover:'DESCUBRIR COLECCIÓN',collectionTitle:'Nuestra colección',collectionText:'Encuentra el detalle que combina contigo.',all:'Todos',loading:'Cargando colección...',benefitTitle:'Una experiencia especial',delivery:'Envíos nacionales',deliveryText:'Enviamos a todo Brasil.',secure:'Compra segura',secureText:'Atención con cuidado.',payment:'Pago facilitado',paymentText:'Consulta las opciones disponibles.',support:'Atención especial',supportText:'Estamos aquí para ayudarte.',footerText:'Elegancia, belleza y personalidad.',myCart:'Mi carrito',checkout:'FINALIZAR POR WHATSAPP',details:'VER DETALLES',add:'AÑADIR AL CARRITO',chooseColor:'Elige un color',chooseSize:'Elige una talla',quantity:'Cantidad',reviews:'Opiniones de clientes',reviewTitle:'Deja tu opinión',name:'Tu nombre',rating:'Calificación',comment:'Comentario',send:'ENVIAR OPINIÓN',empty:'Tu carrito está vacío.',total:'Total:',stock:'Stock disponible:',choose:'Selecciona las opciones para consultar disponibilidad.',noProducts:'No hay productos disponibles.',firstReview:'¡Sé la primera persona en evaluar este producto!',thanks:'¡Opinión recibida! Gracias. Pendiente de aprobación.',reviewError:'No se pudo enviar la opinión.'},
- fr:{home:'ACCUEIL',collection:'COLLECTION',benefits:'AVANTAGES',contact:'CONTACT',heroTitle:'Votre éclat, votre essence.',heroText:'Élégance, beauté et personnalité dans chaque détail.',discover:'DÉCOUVRIR LA COLLECTION',collectionTitle:'Notre collection',collectionText:'Trouvez le détail qui vous correspond.',all:'Tous',loading:'Chargement...',benefitTitle:'Une expérience spéciale',delivery:'Livraison',deliveryText:'Nous livrons dans tout le Brésil.',secure:'Achat sécurisé',secureText:'Un service attentif.',payment:'Paiement facilité',paymentText:'Consultez les options disponibles.',support:'Service spécial',supportText:'Nous sommes là pour vous aider.',footerText:'Élégance, beauté et personnalité.',myCart:'Mon panier',checkout:'COMMANDER SUR WHATSAPP',details:'VOIR LES DÉTAILS',add:'AJOUTER AU PANIER',chooseColor:'Choisir une couleur',chooseSize:'Choisir une taille',quantity:'Quantité',reviews:'Avis clients',reviewTitle:'Laisser un avis',name:'Votre nom',rating:'Note',comment:'Commentaire',send:'ENVOYER',empty:'Votre panier est vide.',total:'Total :',stock:'Stock disponible :',choose:'Choisissez les options.',noProducts:'Aucun produit disponible.',firstReview:'Soyez la première personne à donner votre avis !',thanks:'Avis reçu ! En attente de validation.',reviewError:'Impossible d’envoyer votre avis.'}
+ pt:{
+ home:'INÍCIO',categories:'CATEGORIAS',collection:'COLEÇÃO',offers:'OFERTAS',contact:'CONTATO',
+ heroTitle:'Sua beleza. Seu estilo. Sua essência.',heroText:'Descubra uma coleção especial de produtos selecionados para expressar sua personalidade.',
+ shopNow:'COMPRAR AGORA',categoryText:'Explore nossas seleções.',collectionText:'Encontre o detalhe que combina com você.',
+ all:'Todos',loading:'Carregando produtos...',promoTitle:'Um detalhe muda tudo.',promoText:'Descubra produtos que combinam com sua essência.',
+ discover:'DESCOBRIR',benefitsTitle:'Comprar com tranquilidade',delivery:'Entrega para todo o Brasil',deliveryText:'Receba seus produtos onde estiver.',
+ secure:'Compra segura',secureText:'Atendimento com cuidado e atenção.',payment:'Pagamento facilitado',paymentText:'Consulte as opções disponíveis.',
+ support:'Atendimento especializado',supportText:'Estamos aqui para ajudar.',footerText:'Elegância, beleza e personalidade.',
+ myCart:'Meu carrinho',customerName:'Nome completo',customerPhone:'Telefone',customerAddress:'Endereço de entrega',
+ checkout:'FINALIZAR PELO WHATSAPP',details:'VER DETALHES',add:'ADICIONAR AO CARRINHO',
+ chooseColor:'Escolha uma cor',chooseSize:'Escolha um tamanho',quantity:'Quantidade',reviews:'Avaliações',
+ reviewTitle:'Deixe sua avaliação',name:'Seu nome',rating:'Nota',comment:'Comentário',send:'ENVIAR AVALIAÇÃO',
+ empty:'Seu carrinho está vazio.',total:'Total:',stock:'Estoque disponível:',choose:'Selecione as opções.',
+ noProducts:'Nenhum produto encontrado.',firstReview:'Seja a primeira pessoa a avaliar!',thanks:'Avaliação enviada para aprovação.',
+ reviewError:'Não foi possível enviar a avaliação.'
+ },
+ en:{
+ home:'HOME',categories:'CATEGORIES',collection:'COLLECTION',offers:'OFFERS',contact:'CONTACT',
+ heroTitle:'Your beauty. Your style. Your essence.',heroText:'Discover a special collection of products selected to express your personality.',
+ shopNow:'SHOP NOW',categoryText:'Explore our selections.',collectionText:'Find the detail that suits you.',
+ all:'All',loading:'Loading products...',promoTitle:'One detail changes everything.',promoText:'Discover products that match your essence.',
+ discover:'DISCOVER',benefitsTitle:'Shop with confidence',delivery:'Nationwide delivery',deliveryText:'Receive your products wherever you are.',
+ secure:'Secure shopping',secureText:'Careful and attentive service.',payment:'Easy payment',paymentText:'Check available options.',
+ support:'Special assistance',supportText:'We are here to help.',footerText:'Elegance, beauty and personality.',
+ myCart:'My cart',customerName:'Full name',customerPhone:'Phone',customerAddress:'Delivery address',
+ checkout:'CHECK OUT ON WHATSAPP',details:'VIEW DETAILS',add:'ADD TO CART',chooseColor:'Choose a color',
+ chooseSize:'Choose a size',quantity:'Quantity',reviews:'Reviews',reviewTitle:'Leave a review',name:'Your name',
+ rating:'Rating',comment:'Comment',send:'SUBMIT REVIEW',empty:'Your cart is empty.',total:'Total:',
+ stock:'Available stock:',choose:'Select your options.',noProducts:'No products found.',
+ firstReview:'Be the first to review!',thanks:'Review sent for approval.',reviewError:'Could not submit review.'
+ },
+ es:{
+ home:'INICIO',categories:'CATEGORÍAS',collection:'COLECCIÓN',offers:'OFERTAS',contact:'CONTACTO',
+ heroTitle:'Tu belleza. Tu estilo. Tu esencia.',heroText:'Descubre una colección especial de productos seleccionados para expresar tu personalidad.',
+ shopNow:'COMPRAR AHORA',categoryText:'Explora nuestras selecciones.',collectionText:'Encuentra el detalle que combina contigo.',
+ all:'Todos',loading:'Cargando productos...',promoTitle:'Un detalle lo cambia todo.',promoText:'Descubre productos que combinan con tu esencia.',
+ discover:'DESCUBRIR',benefitsTitle:'Compra con tranquilidad',delivery:'Envíos a todo Brasil',deliveryText:'Recibe tus productos donde estés.',
+ secure:'Compra segura',secureText:'Atención con cuidado.',payment:'Pago facilitado',paymentText:'Consulta las opciones disponibles.',
+ support:'Atención especializada',supportText:'Estamos aquí para ayudarte.',footerText:'Elegancia, belleza y personalidad.',
+ myCart:'Mi carrito',customerName:'Nombre completo',customerPhone:'Teléfono',customerAddress:'Dirección de entrega',
+ checkout:'FINALIZAR POR WHATSAPP',details:'VER DETALLES',add:'AÑADIR AL CARRITO',chooseColor:'Elige un color',
+ chooseSize:'Elige una talla',quantity:'Cantidad',reviews:'Opiniones',reviewTitle:'Deja tu opinión',
+ name:'Tu nombre',rating:'Calificación',comment:'Comentario',send:'ENVIAR OPINIÓN',empty:'Tu carrito está vacío.',
+ total:'Total:',stock:'Stock disponible:',choose:'Selecciona tus opciones.',noProducts:'No se encontraron productos.',
+ firstReview:'¡Sé la primera persona en opinar!',thanks:'Opinión enviada para aprobación.',reviewError:'No se pudo enviar.'
+ },
+ fr:{
+ home:'ACCUEIL',categories:'CATÉGORIES',collection:'COLLECTION',offers:'OFFRES',contact:'CONTACT',
+ heroTitle:'Votre beauté. Votre style. Votre essence.',heroText:'Découvrez une sélection de produits choisis pour exprimer votre personnalité.',
+ shopNow:'ACHETER',categoryText:'Explorez nos sélections.',collectionText:'Trouvez le détail qui vous correspond.',
+ all:'Tous',loading:'Chargement...',promoTitle:'Un détail change tout.',promoText:'Découvrez des produits qui vous ressemblent.',
+ discover:'DÉCOUVRIR',benefitsTitle:'Achetez en toute confiance',delivery:'Livraison au Brésil',deliveryText:'Recevez vos produits où que vous soyez.',
+ secure:'Achat sécurisé',secureText:'Un service attentif.',payment:'Paiement facilité',paymentText:'Consultez les options disponibles.',
+ support:'Service spécialisé',supportText:'Nous sommes là pour vous aider.',footerText:'Élégance, beauté et personnalité.',
+ myCart:'Mon panier',customerName:'Nom complet',customerPhone:'Téléphone',customerAddress:'Adresse de livraison',
+ checkout:'COMMANDER SUR WHATSAPP',details:'VOIR LES DÉTAILS',add:'AJOUTER AU PANIER',
+ chooseColor:'Choisir une couleur',chooseSize:'Choisir une taille',quantity:'Quantité',reviews:'Avis',
+ reviewTitle:'Laisser un avis',name:'Votre nom',rating:'Note',comment:'Commentaire',send:'ENVOYER',
+ empty:'Votre panier est vide.',total:'Total :',stock:'Stock disponible :',choose:'Choisissez vos options.',
+ noProducts:'Aucun produit trouvé.',firstReview:'Soyez la première personne à donner votre avis !',
+ thanks:'Avis envoyé pour approbation.',reviewError:'Impossible d’envoyer votre avis.'
+ }
 };
 
-const languageNames={de:'Deutsch',it:'Italiano',ja:'日本語',zh:'中文',ko:'한국어',ar:'العربية',ru:'Русский',hi:'हिन्दी',nl:'Nederlands',tr:'Türkçe',pl:'Polski'};
+const languageNames={
+ de:'Deutsch',it:'Italiano',ja:'日本語',zh:'中文',ko:'한국어',
+ ar:'العربية',ru:'Русский',hi:'हिन्दी',nl:'Nederlands',tr:'Türkçe',pl:'Polski'
+};
 
+let lang='pt';
 let products=[];
+let categories=[];
 let cart=[];
 let activeProduct=null;
-let language='pt';
+let selectedCategory='all';
+let searchTerm='';
 
-function t(key){
- return translations[language]?.[key]||translations.en[key]||translations.pt[key]||key;
-}
-function applyLanguage(){
- document.documentElement.lang=language==='zh'?'zh-CN':language;
- document.querySelectorAll('[data-t]').forEach(el=>{
-  const key=el.dataset.t;
-  if(translations[language]?.[key])el.textContent=translations[language][key];
- });
- renderProducts();
- if(activeProduct)openProduct(activeProduct.id,true);
- updateCart();
-}
-$('languageSelect').onchange=()=>{
- language=$('languageSelect').value;
- applyLanguage();
-};
-
+function t(k){return translations[lang]?.[k]||translations.en[k]||translations.pt[k]||k}
 function safe(v){
  return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-function photo(path){
+function img(path){
  if(!path)return '';
  if(/^https?:\/\//i.test(path))return path;
  return supabase.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
 }
-function price(p){return Number(p.sale_price||p.price||0)}
-const fallback='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="100%" height="100%" fill="#f5eee5"/><text x="50%" y="50%" text-anchor="middle" fill="#581d35" font-size="22">CHARMGLOW OFC</text></svg>');
+function value(p){return Number(p.sale_price||p.price||0)}
 
-async function loadProducts(){
+$('language').onchange=()=>{
+ lang=$('language').value;
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(el=>{
+  const k=el.dataset.t;
+  if(translations[lang]?.[k])el.textContent=translations[lang][k];
+ });
+ $('search').placeholder=lang==='en'?'Search products...':lang==='es'?'Buscar productos...':'Pesquisar produtos...';
+ renderProducts();
+ updateCart();
+ if(activeProduct)openProduct(activeProduct.id,true);
+};
+
+async function loadStore(){
  const [p,c,i,v]=await Promise.all([
   supabase.from('products').select('id,name,description,price,sale_price,category_id,is_active,is_adult').eq('is_active',true).order('created_at',{ascending:false}),
   supabase.from('categories').select('id,name,is_active,sort_order').eq('is_active',true).order('sort_order'),
@@ -297,39 +488,59 @@ async function loadProducts(){
  if(v.error)throw v.error;
 
  const images={},variants={};
- i.data.forEach(x=>(images[x.product_id]??=[]).push({url:photo(x.storage_path),alt:x.alt_text}));
+ i.data.forEach(x=>(images[x.product_id]??=[]).push({url:img(x.storage_path),alt:x.alt_text}));
  v.data.forEach(x=>(variants[x.product_id]??=[]).push(x));
- products=p.data.filter(x=>!x.is_adult).map(x=>({...x,images:images[x.id]||[],variants:variants[x.id]||[]}));
- renderFilters(c.data);
+
+ products=p.data.filter(x=>!x.is_adult).map(x=>({
+  ...x,images:images[x.id]||[],variants:variants[x.id]||[]
+ }));
+ categories=c.data;
+ renderCategories();
+ renderFilters();
  renderProducts();
 }
 
-function renderFilters(cats){
- $('filters').innerHTML=`<button class="active" data-category="all">${t('all')}</button>`+
- cats.map(c=>`<button data-category="${safe(c.id)}">${safe(c.name)}</button>`).join('');
- $('filters').querySelectorAll('button').forEach(b=>{
-  b.onclick=()=>{
-   $('filters').querySelectorAll('button').forEach(x=>x.classList.remove('active'));
-   b.classList.add('active');
-   renderProducts(b.dataset.category);
-  };
+function renderCategories(){
+ const icons=['✧','◇','♡','❀','☆','♢','✦','○'];
+ $('categoryCards').innerHTML=categories.map((c,i)=>`
+ <button class="category" data-category="${safe(c.id)}">
+  <span class="category-symbol">${icons[i%icons.length]}</span>
+  <strong>${safe(c.name)}</strong>
+ </button>`).join('')||'<p>Nossas categorias aparecerão aqui.</p>';
+ $('categoryCards').querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{
+  selectedCategory=b.dataset.category;
+  renderFilters();
+  renderProducts();
+  location.hash='colecao';
  });
 }
-let currentCategory='all';
-function renderProducts(category=currentCategory){
- currentCategory=category;
- const list=category==='all'?products:products.filter(p=>p.category_id===category);
+
+function renderFilters(){
+ $('filters').innerHTML=`<button data-category="all" class="${selectedCategory==='all'?'active':''}">${t('all')}</button>`+
+ categories.map(c=>`<button data-category="${safe(c.id)}" class="${selectedCategory===c.id?'active':''}">${safe(c.name)}</button>`).join('');
+ $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  selectedCategory=b.dataset.category;
+  renderFilters();
+  renderProducts();
+ });
+}
+
+function renderProducts(){
+ let list=products;
+ if(selectedCategory!=='all')list=list.filter(p=>p.category_id===selectedCategory);
+ if(searchTerm)list=list.filter(p=>(p.name+' '+(p.description||'')).toLowerCase().includes(searchTerm));
  $('products').innerHTML=list.length?list.map(p=>`
  <article class="product" data-id="${safe(p.id)}">
-  <img class="product-image" src="${safe(p.images[0]?.url||fallback)}" alt="${safe(p.name)}">
+  <img class="product-photo" src="${safe(p.images[0]?.url||'')}" alt="${safe(p.name)}" onerror="this.style.opacity='.15'">
   <div class="product-info">
    <h3>${safe(p.name)}</h3>
-   <div class="price">${p.sale_price?`<span class="old-price">${money(p.price)}</span>`:''}${money(price(p))}</div>
+   <div class="product-price">${p.sale_price?`<span class="old-price">${money(p.price)}</span>`:''}${money(value(p))}</div>
    <small>${t('details')} →</small>
   </div>
- </article>`).join(''):`<p class="muted">${t('noProducts')}</p>`;
+ </article>`).join():`<p class="notice">${t('noProducts')}</p>`;
  $('products').querySelectorAll('.product').forEach(el=>el.onclick=()=>openProduct(el.dataset.id));
 }
+$('search').oninput=()=>{searchTerm=$('search').value.toLowerCase().trim();renderProducts()};
 
 function openProduct(id,keep=false){
  activeProduct=products.find(p=>p.id===id);
@@ -337,62 +548,67 @@ function openProduct(id,keep=false){
  const p=activeProduct;
  const colors=[...new Set(p.variants.map(v=>v.color).filter(Boolean))];
  const sizes=[...new Set(p.variants.map(v=>v.size).filter(Boolean))];
+
  $('productDetail').innerHTML=`
- <div class="detail">
+ <div class="detail-grid">
   <div>
-   <img class="detail-main" id="mainPhoto" src="${safe(p.images[0]?.url||fallback)}" alt="${safe(p.name)}">
-   <div class="thumbs">${p.images.map(i=>`<img src="${safe(i.url)}" data-url="${safe(i.url)}" alt="">`).join('')}</div>
+   <img id="detailImage" class="detail-image" src="${safe(p.images[0]?.url||'')}" alt="${safe(p.name)}">
+   <div class="thumbnails">${p.images.map(x=>`<img src="${safe(x.url)}" data-url="${safe(x.url)}" alt="">`).join('')}</div>
   </div>
   <div>
    <span class="eyebrow">CHARMGLOW OFC</span>
    <h2>${safe(p.name)}</h2>
-   <div class="detail-price">${p.sale_price?`<span class="old-price">${money(p.price)}</span>`:''}${money(price(p))}</div>
+   <div class="product-price">${p.sale_price?`<span class="old-price">${money(p.price)}</span>`:''}${money(value(p))}</div>
    <p class="detail-description">${safe(p.description||'')}</p>
-   ${colors.length?`<div class="field"><label>${t('chooseColor')}</label><select id="chosenColor"><option value="">${t('chooseColor')}</option>${colors.map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join('')}</select></div>`:''}
-   ${sizes.length?`<div class="field"><label>${t('chooseSize')}</label><select id="chosenSize"><option value="">${t('chooseSize')}</option>${sizes.map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join('')}</select></div>`:''}
-   <p class="muted" id="stockInfo">${t('choose')}</p>
-   <div class="field"><label>${t('quantity')}</label><div class="quantity"><button id="minus">−</button><strong id="quantity">1</strong><button id="plus">+</button></div></div>
-   <button class="button" id="addToCart">${t('add')}</button>
+   ${colors.length?`<div class="field"><label>${t('chooseColor')}</label><select id="colorChoice"><option value="">${t('chooseColor')}</option>${colors.map(x=>`<option>${safe(x)}</option>`).join('')}</select></div>`:''}
+   ${sizes.length?`<div class="field"><label>${t('chooseSize')}</label><select id="sizeChoice"><option value="">${t('chooseSize')}</option>${sizes.map(x=>`<option>${safe(x)}</option>`).join('')}</select></div>`:''}
+   <p class="stock-info" id="stockInfo">${t('choose')}</p>
+   <div class="field"><label>${t('quantity')}</label><div class="quantity"><button id="minus">−</button><strong id="qty">1</strong><button id="plus">+</button></div></div>
+   <button class="btn" id="addCart">${t('add')}</button>
   </div>
  </div>
  <div class="reviews">
-  <h3>${t('reviews')}</h3><div id="reviewList">...</div>
+  <h3>${t('reviews')}</h3>
+  <div id="reviewList">...</div>
   <h3>${t('reviewTitle')}</h3>
   <form id="reviewForm">
    <div class="field"><label>${t('name')}</label><input id="reviewName" required maxlength="100"></div>
    <div class="field"><label>${t('rating')}</label><select id="reviewRating"><option value="5">★★★★★ 5</option><option value="4">★★★★ 4</option><option value="3">★★★ 3</option><option value="2">★★ 2</option><option value="1">★ 1</option></select></div>
    <div class="field"><label>${t('comment')}</label><textarea id="reviewComment" required maxlength="1500"></textarea></div>
-   <button class="button">${t('send')}</button><p class="muted" id="reviewMessage"></p>
+   <button class="btn">${t('send')}</button>
+   <p id="reviewMessage" class="notice"></p>
   </form>
  </div>`;
- if(!keep)$('productOverlay').classList.add('show');
+ if(!keep)$('productBg').classList.add('show');
 
- $('productDetail').querySelectorAll('.thumbs img').forEach(x=>x.onclick=()=>$('mainPhoto').src=x.dataset.url);
- let qty=1;
- $('minus').onclick=()=>{qty=Math.max(1,qty-1);$('quantity').textContent=qty};
- $('plus').onclick=()=>{qty++;$('quantity').textContent=qty};
+ $('productDetail').querySelectorAll('.thumbnails img').forEach(x=>x.onclick=()=>$('detailImage').src=x.dataset.url);
+ let quantity=1;
+ $('minus').onclick=()=>{quantity=Math.max(1,quantity-1);$('qty').textContent=quantity};
+ $('plus').onclick=()=>{quantity++;$('qty').textContent=quantity};
 
  function getVariant(){
-  const color=$('chosenColor')?.value||'';
-  const size=$('chosenSize')?.value||'';
+  const color=$('colorChoice')?.value||'';
+  const size=$('sizeChoice')?.value||'';
   if((colors.length&&!color)||(sizes.length&&!size))return null;
   return p.variants.find(v=>(!v.color||v.color===color)&&(!v.size||v.size===size))||null;
  }
- function stock(){
+ function checkStock(){
   const v=getVariant();
   $('stockInfo').textContent=v?t('stock')+' '+v.stock_quantity:t('choose');
-  $('addToCart').disabled=p.variants.length>0&&!v;
+  $('addCart').disabled=p.variants.length>0&&!v;
  }
- ['chosenColor','chosenSize'].forEach(id=>{if($(id))$(id).onchange=stock});
- stock();
+ ['colorChoice','sizeChoice'].forEach(id=>{if($(id))$(id).onchange=checkStock});
+ checkStock();
 
- $('addToCart').onclick=()=>{
+ $('addCart').onclick=()=>{
   const v=getVariant();
   if(p.variants.length&&!v){alert(t('choose'));return}
-  if(v&&qty>Number(v.stock_quantity)){alert(t('stock')+' '+v.stock_quantity);return}
-  cart.push({name:p.name,price:price(p),qty,color:v?.color||'',size:v?.size||''});
+  if(v&&quantity>Number(v.stock_quantity)){alert(t('stock')+' '+v.stock_quantity);return}
+  const existing=cart.find(x=>x.id===p.id&&x.color===(v?.color||'')&&x.size===(v?.size||''));
+  if(existing)existing.qty+=quantity;
+  else cart.push({id:p.id,name:p.name,price:value(p),qty:quantity,color:v?.color||'',size:v?.size||''});
   updateCart();
-  $('productOverlay').classList.remove('show');
+  $('productBg').classList.remove('show');
  };
  $('reviewForm').onsubmit=sendReview;
  loadReviews(p.id);
@@ -400,18 +616,20 @@ function openProduct(id,keep=false){
 
 async function loadReviews(id){
  const box=$('reviewList');
- const {data,error}=await supabase.from('product_reviews').select('customer_name,rating,comment').eq('product_id',id).eq('is_approved',true).order('created_at',{ascending:false});
- if(error){box.textContent='Não foi possível carregar avaliações.';return}
+ const {data,error}=await supabase.from('product_reviews')
+  .select('customer_name,rating,comment')
+  .eq('product_id',id).eq('is_approved',true)
+  .order('created_at',{ascending:false});
+ if(error){box.textContent='Avaliações indisponíveis.';return}
  box.innerHTML=data.length?data.map(r=>`
- <div class="review"><strong>${safe(r.customer_name)}</strong>
- <div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
- <p>${safe(r.comment)}</p></div>`).join(''):`<p class="muted">${t('firstReview')}</p>`;
+  <div class="review"><strong>${safe(r.customer_name)}</strong>
+  <div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+  <p>${safe(r.comment)}</p></div>`).join():`<p class="notice">${t('firstReview')}</p>`;
 }
 
 async function sendReview(e){
  e.preventDefault();
- const msg=$('reviewMessage');
- msg.textContent='...';
+ $('reviewMessage').textContent='Enviando...';
  const {error}=await supabase.from('product_reviews').insert({
   product_id:activeProduct.id,
   customer_name:$('reviewName').value.trim(),
@@ -419,43 +637,55 @@ async function sendReview(e){
   comment:$('reviewComment').value.trim(),
   is_approved:false
  });
- if(error){msg.textContent=t('reviewError');return}
+ if(error){$('reviewMessage').textContent=t('reviewError');return}
  $('reviewForm').reset();
- msg.textContent=t('thanks');
+ $('reviewMessage').textContent=t('thanks');
 }
 
 function updateCart(){
  $('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
  $('cartItems').innerHTML=cart.length?cart.map((x,i)=>`
- <div class="cart-row">
-  <span>${safe(x.name)}<br>${safe(x.color)} ${safe(x.size)}<br>${t('quantity')}: ${x.qty}</span>
-  <strong>${money(x.price*x.qty)}</strong>
-  <button data-remove="${i}">×</button>
- </div>`).join(''):`<p class="muted">${t('empty')}</p>`;
- $('cartItems').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{cart.splice(Number(b.dataset.remove),1);updateCart()});
+  <div class="cart-row">
+   <span><strong>${safe(x.name)}</strong><br>${safe(x.color)} ${safe(x.size)}<br>${t('quantity')}: ${x.qty}</span>
+   <strong>${money(x.price*x.qty)}</strong>
+   <button data-remove="${i}">×</button>
+  </div>`).join():`<p class="notice">${t('empty')}</p>`;
+ $('cartItems').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{
+  cart.splice(Number(b.dataset.remove),1);
+  updateCart();
+ });
  $('cartTotal').textContent=t('total')+' '+money(cart.reduce((s,x)=>s+x.price*x.qty,0));
 }
 
-$('openCart').onclick=()=>{$('cartOverlay').classList.add('show');updateCart()};
-$('checkout').onclick=()=>{
+$('cartOpen').onclick=()=>{$('cartBg').classList.add('show');updateCart()};
+$('checkoutForm').onsubmit=e=>{
+ e.preventDefault();
  if(!cart.length){alert(t('empty'));return}
  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
- const lines=cart.map(x=>`${x.name} | Cor: ${x.color||'Não informada'} | Tamanho: ${x.size||'Não informado'} | Quantidade: ${x.qty} | ${money(x.price*x.qty)}`).join('\n');
- const msg='Olá! Quero confirmar meu pedido:\n\n'+lines+'\n\nTotal: '+money(total);
- window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
+ const lines=cart.map(x=>`${x.name} | Cor: ${x.color||'-'} | Tamanho: ${x.size||'-'} | Qtd: ${x.qty} | ${money(x.price*x.qty)}`).join('\n');
+ const message=
+ 'Olá! Quero confirmar meu pedido na CHARMGLOW OFC.\n\n'+
+ 'Cliente: '+$('customerName').value+'\n'+
+ 'Telefone: '+$('customerPhone').value+'\n'+
+ 'Endereço: '+$('customerAddress').value+'\n\n'+
+ lines+'\n\nTotal: '+money(total);
+ window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(message),'_blank');
 };
-$('menuButton').onclick=()=>$('menu').classList.toggle('open');
-document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>$('menu').classList.remove('open'));
+
+$('menuOpen').onclick=()=>$('drawerBg').classList.add('show');
+$('menuClose').onclick=()=>$('drawerBg').classList.remove('show');
+$('drawerBg').onclick=e=>{if(e.target===$('drawerBg'))$('drawerBg').classList.remove('show')};
+document.querySelectorAll('.drawer a').forEach(a=>a.onclick=()=>$('drawerBg').classList.remove('show'));
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove('show'));
-document.querySelectorAll('.overlay').forEach(o=>o.onclick=e=>{if(e.target===o)o.classList.remove('show')});
+document.querySelectorAll('.modal-bg').forEach(o=>o.onclick=e=>{if(e.target===o)o.classList.remove('show')});
 
 try{
- await loadProducts();
+ await loadStore();
 }catch(error){
- console.error('Supabase:',error);
+ console.error(error);
  $('products').innerHTML='';
  $('errorMessage').hidden=false;
- $('errorMessage').textContent='Não foi possível carregar os produtos. Confira as políticas de leitura do Supabase.';
+ $('errorMessage').textContent='Não foi possível carregar os produtos. Verifique as políticas RLS do Supabase.';
 }
 </script>
 </body>
