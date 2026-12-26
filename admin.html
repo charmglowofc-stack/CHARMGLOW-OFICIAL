@@ -1,71 +1,697 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#461b30">
 <title>CHARMGLOW OFC | ADM</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf7f8;color:#382b31;font:15px Arial}button,input,textarea,select{font:inherit}button{cursor:pointer}
-header{height:64px;background:#fff;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;padding:0 20px}.brand,.logo{font:24px Georgia;color:#ad7187}
-.layout{display:flex;min-height:calc(100vh - 64px)}aside{width:220px;background:#fff;padding:16px}nav button{display:block;width:100%;padding:13px;border:0;background:#fff;text-align:left;border-radius:8px;margin:3px 0;color:#65565e}nav button.active,nav button:hover{background:#f8edf1;color:#9d6078}
-main{padding:25px;flex:1;min-width:0}.page{display:none}.page.active{display:block}.panel,.card,.login-card{background:#fff;border:1px solid #eee4e9;border-radius:13px;padding:18px;margin:14px 0}.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{width:min(390px,100%);margin:0}.logo{text-align:center}
-label{display:block;font-size:13px;margin:12px 0 6px}input,textarea,select{width:100%;padding:11px;border:1px solid #e6dce0;border-radius:8px;background:#fff;color:#382b31}
-.primary,.secondary,.danger{border:0;border-radius:8px;padding:11px 14px}.primary{background:#ad7187;color:#fff}.secondary{background:#f8edf1;color:#945c72}.danger{background:#fff0f0;color:#a23e53}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.muted,.hint{font-size:12px;color:#897982}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.variant{border:1px solid #eee1e7;border-radius:10px;padding:12px;margin:10px 0;background:#fffafd}
-.photos{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.photo{width:78px;height:78px;object-fit:cover;border-radius:8px;border:1px solid #eee}.photo.large{width:92px;height:92px}
-.item-row{display:flex;align-items:center;gap:12px;border-bottom:1px solid #eee;padding:12px 0}.item-row .details{flex:1;min-width:0}.item-row .actions{margin:0}.thumb{width:72px;height:72px;object-fit:cover;border-radius:9px;background:#f8edf1;flex-shrink:0}.stock-card,.order-card{border:1px solid #eee4e9;border-radius:12px;padding:13px;margin:12px 0}.order-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.order-item{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #f1e9ed}.order-item img{width:58px;height:58px;object-fit:cover;border-radius:8px}.badge{display:inline-block;background:#f8edf1;color:#945c72;padding:4px 8px;border-radius:20px;font-size:12px}
-#app{display:none}#mobile{display:none}#feedback{color:#a23e53;font-size:13px}
-@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){aside{display:none}.layout{display:block}main{padding:16px 12px 85px}.grid{grid-template-columns:1fr}header{padding:0 12px}.brand{font-size:18px}#mobile{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;padding:6px;z-index:5}#mobile button{text-align:center;font-size:11px;padding:8px 2px}.item-row{align-items:flex-start}.item-row .actions{flex-direction:column}}
-</style></head>
+:root{--wine:#461b30;--wine2:#71384e;--gold:#bd9b69;--pink:#f5e9ee;--cream:#faf8f7;--line:#eadfe3;--text:#382b31;--muted:#897982}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--text);font:14px Arial}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-card,.panel,.card{background:white;border:1px solid var(--line);border-radius:13px;padding:20px}
+.login-card{width:min(410px,100%)}
+.logo{text-align:center;font:25px Georgia;color:var(--wine);letter-spacing:2px}
+label{display:block;font-size:12px;margin:13px 0 6px;color:var(--muted)}
+input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--text)}
+textarea{min-height:80px}
+.primary,.secondary,.danger{border:0;border-radius:7px;padding:11px 15px}
+.primary{background:var(--wine);color:white}
+.secondary{background:var(--pink);color:var(--wine)}
+.danger{background:#fff0f0;color:#a23e53}
+header{height:65px;background:white;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 22px}
+.brand{font:22px Georgia;color:var(--wine)}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+aside{width:225px;background:white;padding:16px;flex-shrink:0}
+nav button{width:100%;display:block;text-align:left;padding:14px;border:0;border-radius:8px;background:white;color:#65565e;margin:3px 0}
+nav button.active,nav button:hover{background:var(--pink);color:var(--wine)}
+main{padding:25px;flex:1;min-width:0}
+.page{display:none}.page.active{display:block}
+h1{font:30px Georgia;color:var(--wine)}
+h2,h3{color:var(--wine)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{margin:0}.card strong{display:block;font-size:25px;color:var(--wine);margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.panel{margin:15px 0}
+.hint,.muted{font-size:12px;color:var(--muted);line-height:1.7}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.item-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.details{flex:1;min-width:0}
+.thumb{width:70px;height:70px;object-fit:cover;border-radius:8px;background:var(--pink);flex-shrink:0}
+.variant,.stock-card,.order-card,.review-card{border:1px solid var(--line);border-radius:10px;padding:13px;margin:12px 0;background:white}
+.photos{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}
+.photo{width:75px;height:75px;object-fit:cover;border-radius:7px}
+.badge{display:inline-block;background:var(--pink);color:var(--wine);border-radius:20px;padding:5px 9px;font-size:11px}
+.order-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.order-item{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.order-item img{width:55px;height:55px;object-fit:cover;border-radius:7px}
+#feedback{font-size:12px;color:var(--wine)}
+#app,#mobile{display:none}
+#mobile button{border:0;background:white;color:var(--wine);padding:9px 2px;font-size:11px}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+ aside{display:none}.layout{display:block}
+ main{padding:15px 12px 85px}
+ header{padding:0 12px}
+ .brand{font-size:17px}
+ .grid{grid-template-columns:1fr}
+ #mobile{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);z-index:10;padding:5px}
+ .item-row{align-items:flex-start;flex-wrap:wrap}
+ .item-row .actions{width:100%}
+ .item-row .actions button{flex:1}
+}
+</style>
+</head>
 <body>
-<section id="login" class="login-screen"><form id="loginForm" class="login-card"><div class="logo">CHARMGLOW OFC</div><p class="muted" style="text-align:center">Painel administrativo</p><label>E-mail</label><input id="email" type="email" required autocomplete="username"><label>Senha</label><input id="password" type="password" required autocomplete="current-password"><button class="primary" style="width:100%;margin-top:18px">Entrar</button><p id="loginMsg"></p></form></section>
-<section id="app"><header><div class="brand">CHARMGLOW OFC</div><button id="logout" class="secondary">Sair da conta</button></header>
-<div class="layout"><aside><nav id="nav"><button data-page="inicio" class="active">🏠 Visão geral</button><button data-page="produtos">📦 Produtos</button><button data-page="pedidos">🛍 Pedidos</button><button data-page="estoque">🏷 Estoque</button><button data-page="categorias">🗂 Categorias</button><button data-page="relatorios">📊 Relatórios</button></nav></aside>
+
+<section id="login" class="login-screen">
+ <form id="loginForm" class="login-card">
+  <div class="logo">CHARMGLOW OFC</div>
+  <p class="muted" style="text-align:center">Painel administrativo</p>
+  <label>E-mail</label>
+  <input id="email" type="email" required autocomplete="username">
+  <label>Senha</label>
+  <input id="password" type="password" required autocomplete="current-password">
+  <button class="primary" style="width:100%;margin-top:18px">ENTRAR</button>
+  <p id="loginMsg"></p>
+ </form>
+</section>
+
+<section id="app">
+<header>
+ <div class="brand">CHARMGLOW OFC | ADM</div>
+ <button id="logout" class="secondary">Sair da conta</button>
+</header>
+
+<div class="layout">
+<aside>
+<nav id="nav">
+ <button data-page="inicio" class="active">🏠 Visão geral</button>
+ <button data-page="produtos">📦 Produtos</button>
+ <button data-page="pedidos">🛍 Pedidos</button>
+ <button data-page="estoque">🏷 Estoque</button>
+ <button data-page="categorias">🗂 Categorias</button>
+ <button data-page="avaliacoes">⭐ Avaliações</button>
+ <button data-page="relatorios">📊 Relatórios</button>
+</nav>
+</aside>
+
 <main>
-<section id="inicio" class="page active"><h1>Bem-vinda! ♡</h1><div class="cards"><div class="card">Pedidos<h2 id="nOrders">—</h2></div><div class="card">Produtos<h2 id="nProducts">—</h2></div><div class="card">Faturamento<h2 id="revenue">—</h2></div><div class="card">Clientes<h2 id="customers">—</h2></div></div><div class="panel"><h3>Pedidos recentes</h3><div id="recent"></div></div></section>
-<section id="produtos" class="page"><h1>Produtos</h1><div class="panel"><h3 id="formTitle">Cadastrar produto</h3><form id="productForm"><input type="hidden" id="editId"><label>Nome</label><input id="name" required><label>Categoria</label><select id="category"><option value="">Sem categoria</option></select><label>Descrição</label><textarea id="description" rows="3"></textarea><div class="grid"><div><label>Preço (R$)</label><input id="price" type="number" min="0" step=".01" required></div><div><label>Preço promocional (R$)</label><input id="sale" type="number" min="0" step=".01"></div></div><p><label><input id="active" type="checkbox" checked style="width:auto"> Produto ativo</label><label><input id="adult" type="checkbox" style="width:auto"> Produto adulto</label></p><label>Fotos gerais do produto</label><input id="mainFiles" type="file" accept="image/*" multiple><div id="mainPreview" class="photos"></div><div id="savedMainPhotos" class="photos"></div><h3>Variações, cores, tamanhos e estoque</h3><p class="hint">Cada combinação tem seu próprio estoque e pode ter várias fotos.</p><div id="variants"></div><button type="button" id="addVariant" class="secondary">＋ Adicionar cor/tamanho</button><div class="actions"><button class="primary" id="saveBtn">Salvar produto</button><button type="button" class="secondary" id="cancelEdit">Limpar / cancelar</button></div><p id="productMsg"></p></form></div><div class="panel"><h3>Produtos cadastrados</h3><div id="productList">Carregando...</div></div></section>
-<section id="pedidos" class="page"><h1>Pedidos</h1><p class="muted">Os itens aparecem com a foto da variação; se não houver, usamos a foto principal do produto.</p><div class="panel" id="orders">Carregando...</div></section>
-<section id="estoque" class="page"><h1>Estoque</h1><p class="muted">Esta tela lê diretamente product_variants. Ao salvar alterações em Produtos, o estoque é recarregado automaticamente.</p><div class="panel"><button id="refreshStock" class="secondary">↻ Atualizar estoque</button><div id="stock">Carregando...</div></div></section>
-<section id="categorias" class="page"><h1>Categorias</h1><div class="panel"><form id="catForm"><label>Nome da categoria</label><div class="grid"><input id="catName" required placeholder="Ex.: Brincos"><button class="primary">Adicionar categoria</button></div></form><div id="catList"></div></div></section>
-<section id="relatorios" class="page"><h1>Relatórios</h1><div class="panel" id="reports"></div></section>
-</main></div><nav id="mobile"><button data-page="inicio">🏠 Início</button><button data-page="produtos">📦 Produtos</button><button data-page="pedidos">🛍 Pedidos</button><button data-page="estoque">🏷 Estoque</button></nav></section>
+<section id="inicio" class="page active">
+ <h1>Bem-vinda! ♡</h1>
+ <div class="cards">
+  <div class="card">Pedidos<strong id="nOrders">—</strong></div>
+  <div class="card">Produtos<strong id="nProducts">—</strong></div>
+  <div class="card">Faturamento<strong id="revenue">—</strong></div>
+  <div class="card">Clientes<strong id="customers">—</strong></div>
+ </div>
+ <div class="panel">
+  <h3>Pedidos recentes</h3>
+  <div id="recent">Carregando...</div>
+ </div>
+ <div class="panel">
+  <h3>Avaliações aguardando aprovação</h3>
+  <div id="pendingCount">Carregando...</div>
+ </div>
+ <button class="secondary" id="refreshAll">↻ Atualizar painel</button>
+</section>
+
+<section id="produtos" class="page">
+ <h1>Produtos</h1>
+ <div class="panel">
+  <h3 id="formTitle">Cadastrar produto</h3>
+  <form id="productForm">
+   <input type="hidden" id="editId">
+   <label>Nome do produto</label><input id="name" required>
+   <label>Categoria</label><select id="category"><option value="">Sem categoria</option></select>
+   <label>Descrição</label><textarea id="description"></textarea>
+   <div class="grid">
+    <div><label>Preço (R$)</label><input id="price" type="number" min="0" step=".01" required></div>
+    <div><label>Preço promocional (R$)</label><input id="sale" type="number" min="0" step=".01"></div>
+   </div>
+   <p><label><input id="active" type="checkbox" checked style="width:auto"> Produto ativo</label>
+   <label><input id="adult" type="checkbox" style="width:auto"> Produto adulto</label></p>
+   <label>Fotos gerais do produto</label>
+   <input id="mainFiles" type="file" accept="image/*" multiple>
+   <div id="mainPreview" class="photos"></div>
+   <div id="savedMainPhotos" class="photos"></div>
+   <h3>Variações, cores, tamanhos e estoque</h3>
+   <p class="hint">Cada variação possui seu próprio estoque e fotos.</p>
+   <div id="variants"></div>
+   <button type="button" id="addVariant" class="secondary">＋ Adicionar cor/tamanho</button>
+   <div class="actions">
+    <button class="primary" id="saveBtn">Salvar produto</button>
+    <button type="button" class="secondary" id="cancelEdit">Limpar / cancelar</button>
+   </div>
+   <p id="productMsg"></p>
+  </form>
+ </div>
+ <div class="panel"><h3>Produtos cadastrados</h3><div id="productList">Carregando...</div></div>
+</section>
+
+<section id="pedidos" class="page">
+ <h1>Pedidos</h1>
+ <p class="muted">Pedidos registrados pela loja, com produtos, fotos, endereço e valores.</p>
+ <div class="panel">
+  <button id="refreshOrders" class="secondary">↻ Atualizar pedidos</button>
+  <div id="orders">Carregando...</div>
+ </div>
+</section>
+
+<section id="estoque" class="page">
+ <h1>Estoque</h1>
+ <div class="panel">
+  <button id="refreshStock" class="secondary">↻ Atualizar estoque</button>
+  <div id="stock">Carregando...</div>
+ </div>
+</section>
+
+<section id="categorias" class="page">
+ <h1>Categorias</h1>
+ <div class="panel">
+  <form id="catForm">
+   <label>Nome da categoria</label>
+   <div class="grid">
+    <input id="catName" required placeholder="Ex.: Brincos">
+    <button class="primary">Adicionar categoria</button>
+   </div>
+  </form>
+  <div id="catList"></div>
+ </div>
+</section>
+
+<section id="avaliacoes" class="page">
+ <h1>Avaliações</h1>
+ <div class="panel">
+  <h3>Aguardando aprovação</h3>
+  <div id="reviews">Carregando...</div>
+ </div>
+</section>
+
+<section id="relatorios" class="page">
+ <h1>Relatórios</h1>
+ <div class="panel" id="reports">Carregando...</div>
+</section>
+</main>
+</div>
+
+<nav id="mobile">
+ <button data-page="inicio">🏠 Início</button>
+ <button data-page="produtos">📦 Produtos</button>
+ <button data-page="pedidos">🛍 Pedidos</button>
+ <button data-page="estoque">🏷 Estoque</button>
+</nav>
+</section>
+
 <script type="module">
 import{createClient}from'https://esm.sh/@supabase/supabase-js@2';
+
 const SUPABASE_URL='https://midaswvhuhgxqchhmscc.supabase.co';
 const SUPABASE_KEY='sb_publishable_dJOJutXiiAs-Oq8CN5wmLw_RKgJ0ANz';
 const ADMIN_EMAIL='charmglow@gmail.com';
-const STORAGE_BUCKET='produtos';
-const db=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
-const $=id=>document.getElementById(id),money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const BUCKET='produtos';
+
+const db=createClient(SUPABASE_URL,SUPABASE_KEY,{
+ auth:{
+  persistSession:false,
+  autoRefreshToken:false,
+  detectSessionInUrl:false
+ }
+});
+const $=id=>document.getElementById(id);
+const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const publicUrl=path=>path?db.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl:'';
-let mainFiles=[],variants=[],editing=false;
-function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='estoque')loadStock();if(id==='pedidos')loadOrders()}
+const publicUrl=path=>path?db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl:'';
+
+let variants=[],mainFiles=[],removedMain=[],removedVariantPhotos={};
+
+function slugify(s){
+ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+}
+function notify(id,msg){$(id).textContent=msg}
+
+function go(id){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ $(id).classList.add('active');
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ if(id==='pedidos')loadOrders();
+ if(id==='estoque')loadStock();
+ if(id==='avaliacoes')loadReviews();
+ if(id==='relatorios')loadReports();
+}
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
-$('loginForm').onsubmit=async e=>{e.preventDefault();$('loginMsg').textContent='Verificando...';try{if($('email').value.trim().toLowerCase()!==ADMIN_EMAIL)throw Error('E-mail não autorizado.');let{data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;let{data:p,error:pe}=await db.from('admin_profiles').select('role').eq('user_id',data.user.id).maybeSingle();if(pe)throw pe;if(!p||!['admin','owner'].includes(String(p.role).toLowerCase()))throw Error('Perfil administrativo sem permissão.');$('login').style.display='none';$('app').style.display='block';await loadAll()}catch(x){$('loginMsg').textContent=x.message}};
-$('logout').onclick=async()=>{await db.auth.signOut();$('app').style.display='none';$('login').style.display='grid'};
-async function loadAll(){await Promise.all([loadCats(),loadProducts(),loadOrders(),loadStock(),dashboard()])}
-async function loadCats(){let{data,error}=await db.from('categories').select('id,name,is_active').order('sort_order');if(error){$('catList').textContent=error.message;return}data=data||[];$('category').innerHTML='<option value="">Sem categoria</option>'+data.filter(x=>x.is_active!==false).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');$('catList').innerHTML=data.map(x=>`<p>${esc(x.name)}</p>`).join('')}
-$('catForm').onsubmit=async e=>{e.preventDefault();let name=$('catName').value.trim(),slug=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');let{error}=await db.from('categories').insert({name,slug,is_active:true,sort_order:0});if(error)alert(error.message);else{$('catName').value='';loadCats()}};
-function addVariant(v={}){let obj={id:v.id||null,files:[],node:null};let d=document.createElement('div');d.className='variant';d.innerHTML=`<div class="grid"><div><label>Cor</label><input class="color" placeholder="Rosa, verde..." value="${esc(v.color||'')}"></div><div><label>Tamanho ou faixa</label><input class="size" placeholder="Único ou 38 ao 40" value="${esc(v.size||'')}"></div><div><label>Quantidade em estoque</label><input class="qty" type="number" min="0" value="${Number(v.stock_quantity||0)}"></div></div><label>Fotos desta cor</label><input class="files" type="file" accept="image/*" multiple><div class="photos saved"></div><div class="photos fresh"></div><button type="button" class="danger remove">Remover variação</button>`;obj.node=d;obj.read=()=>({color:d.querySelector('.color').value.trim()||null,size:d.querySelector('.size').value.trim()||null,stock_quantity:Number(d.querySelector('.qty').value||0),is_active:true});$('variants').append(d);d.querySelector('.files').onchange=e=>{obj.files.push(...e.target.files);e.target.value='';renderFresh()};function renderFresh(){let box=d.querySelector('.fresh');box.innerHTML='';obj.files.forEach(f=>{let im=document.createElement('img');im.className='photo';im.src=URL.createObjectURL(f);box.append(im)})}if(v.id){obj.id=v.id;loadVariantPhotos(v.id,d.querySelector('.saved'))}d.querySelector('.remove').onclick=()=>{variants=variants.filter(x=>x!==obj);d.remove()};variants.push(obj);return obj}
-async function loadVariantPhotos(id,box){let{data}=await db.from('variant_images').select('storage_path').eq('variant_id',id).order('sort_order');(data||[]).forEach(x=>{let im=document.createElement('img');im.className='photo';im.src=publicUrl(x.storage_path);box.append(im)})}
-$('addVariant').onclick=()=>addVariant();$('mainFiles').onchange=e=>{mainFiles.push(...e.target.files);e.target.value='';renderMainPreview()};
-function renderMainPreview(){$('mainPreview').innerHTML='';mainFiles.forEach(f=>{let im=document.createElement('img');im.className='photo';im.src=URL.createObjectURL(f);$('mainPreview').append(im)})}
-async function upload(file,folder){let path=`${folder}/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;let{error}=await db.storage.from(STORAGE_BUCKET).upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;return path}
-async function saveImages(table,id,files,isVariant=false){for(let i=0;i<files.length;i++){let path=await upload(files[i],`${isVariant?'variantes':'produtos'}/${id}`),row=isVariant?{variant_id:id,storage_path:path,alt_text:files[i].name,sort_order:i}:{product_id:id,storage_path:path,alt_text:files[i].name,sort_order:i};let{error}=await db.from(table).insert(row);if(error)throw error}}
-function resetForm(){$('productForm').reset();$('editId').value='';$('formTitle').textContent='Cadastrar produto';$('saveBtn').textContent='Salvar produto';$('active').checked=true;mainFiles=[];variants=[];$('variants').innerHTML='';$('mainPreview').innerHTML='';$('savedMainPhotos').innerHTML='';$('productMsg').textContent='';editing=false}
+
+$('loginForm').onsubmit=async e=>{
+ e.preventDefault();
+ notify('loginMsg','Verificando acesso...');
+ try{
+  const email=$('email').value.trim().toLowerCase();
+  if(email!==ADMIN_EMAIL)throw Error('E-mail não autorizado.');
+  const{data,error}=await db.auth.signInWithPassword({email,password:$('password').value});
+  if(error)throw error;
+  const{data:profile,error:pe}=await db.from('admin_profiles')
+   .select('role').eq('user_id',data.user.id).maybeSingle();
+  if(pe)throw pe;
+  if(!profile||!['admin','owner'].includes(String(profile.role).toLowerCase())){
+   await db.auth.signOut();
+   throw Error('Seu perfil não possui permissão administrativa.');
+  }
+  $('login').style.display='none';
+  $('app').style.display='block';
+  await loadAll();
+ }catch(err){notify('loginMsg',err.message)}
+};
+
+$('logout').onclick=async()=>{
+ await db.auth.signOut();
+ $('app').style.display='none';
+ $('login').style.display='grid';
+ $('password').value='';
+ $('loginMsg').textContent='Sessão encerrada.';
+};
+
+async function loadAll(){
+ await Promise.all([loadCats(),loadProducts(),loadOrders(),loadStock(),dashboard(),loadReviews()]);
+}
+
+async function loadCats(){
+ const{data,error}=await db.from('categories')
+ .select('id,name,is_active,sort_order').order('sort_order');
+ if(error){$('catList').textContent=error.message;return}
+ const list=data||[];
+ $('category').innerHTML='<option value="">Sem categoria</option>'+
+ list.filter(x=>x.is_active).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+ $('catList').innerHTML=list.map(x=>`
+ <div class="item-row"><div class="details"><b>${esc(x.name)}</b><br>
+ <span class="muted">${x.is_active?'Ativa':'Inativa'}</span></div>
+ <button class="secondary" data-cat="${esc(x.id)}" data-active="${x.is_active}">
+ ${x.is_active?'Desativar':'Ativar'}</button>
+ <button class="danger" data-catdel="${esc(x.id)}">Excluir</button></div>`).join('');
+ $('catList').querySelectorAll('[data-cat]').forEach(b=>b.onclick=async()=>{
+  const{error}=await db.from('categories').update({is_active:b.dataset.active!=='true'}).eq('id',b.dataset.cat);
+  if(error)alert(error.message);else loadCats();
+ });
+ $('catList').querySelectorAll('[data-catdel]').forEach(b=>b.onclick=async()=>{
+  if(!confirm('Excluir esta categoria?'))return;
+  const{error}=await db.from('categories').delete().eq('id',b.dataset.cat);
+  if(error)alert(error.message);else loadCats();
+ });
+}
+
+$('catForm').onsubmit=async e=>{
+ e.preventDefault();
+ const name=$('catName').value.trim();
+ const{error}=await db.from('categories').insert({
+  name,slug:slugify(name),is_active:true,sort_order:0
+ });
+ if(error)alert(error.message);
+ else{$('catName').value='';await loadCats()}
+};
+
+function addVariant(v={}){
+ const obj={id:v.id||null,files:[],node:null};
+ const d=document.createElement('div');
+ d.className='variant';
+ d.innerHTML=`
+ <div class="grid">
+ <div><label>Cor</label><input class="color" placeholder="Rosa, verde..." value="${esc(v.color||'')}"></div>
+ <div><label>Tamanho ou faixa</label><input class="size" placeholder="Único ou 38 ao 40" value="${esc(v.size||'')}"></div>
+ <div><label>Estoque</label><input class="qty" type="number" min="0" value="${Number(v.stock_quantity||0)}"></div>
+ </div>
+ <label>Fotos desta variação</label>
+ <input class="files" type="file" accept="image/*" multiple>
+ <div class="photos saved"></div><div class="photos fresh"></div>
+ <button type="button" class="danger remove">Remover variação</button>`;
+ obj.node=d;
+ obj.read=()=>({
+  color:d.querySelector('.color').value.trim()||null,
+  size:d.querySelector('.size').value.trim()||null,
+  stock_quantity:Number(d.querySelector('.qty').value||0),
+  is_active:true
+ });
+ $('variants').append(d);
+ d.querySelector('.files').onchange=e=>{
+  obj.files.push(...e.target.files);e.target.value='';
+  d.querySelector('.fresh').innerHTML='';
+  obj.files.forEach(f=>{
+   const im=document.createElement('img');
+   im.className='photo';im.src=URL.createObjectURL(f);
+   d.querySelector('.fresh').append(im);
+  });
+ };
+ if(v.id){loadVariantPhotos(v.id,d.querySelector('.saved'))}
+ d.querySelector('.remove').onclick=()=>{variants=variants.filter(x=>x!==obj);d.remove()};
+ variants.push(obj);
+ return obj;
+}
+
+async function loadVariantPhotos(id,box){
+ const{data,error}=await db.from('variant_images').select('id,storage_path')
+ .eq('variant_id',id).order('sort_order');
+ if(error)return;
+ (data||[]).forEach(x=>{
+  const im=document.createElement('img');
+  im.className='photo';im.src=publicUrl(x.storage_path);
+  box.append(im);
+ });
+}
+
+$('addVariant').onclick=()=>addVariant();
+
+$('mainFiles').onchange=e=>{
+ mainFiles.push(...e.target.files);e.target.value='';
+ renderMainPreview();
+};
+
+function renderMainPreview(){
+ $('mainPreview').innerHTML='';
+ mainFiles.forEach(f=>{
+  const im=document.createElement('img');
+  im.className='photo';im.src=URL.createObjectURL(f);
+  $('mainPreview').append(im);
+ });
+}
+
+async function upload(file,folder){
+ const path=`${folder}/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+ const{error}=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
+ if(error)throw error;
+ return path;
+}
+
+async function saveImages(table,id,files,isVariant=false){
+ for(let i=0;i<files.length;i++){
+  const path=await upload(files[i],`${isVariant?'variantes':'produtos'}/${id}`);
+  const row=isVariant?
+   {variant_id:id,storage_path:path,alt_text:files[i].name,sort_order:i}:
+   {product_id:id,storage_path:path,alt_text:files[i].name,sort_order:i};
+  const{error}=await db.from(table).insert(row);
+  if(error)throw error;
+ }
+}
+
+function resetForm(){
+ $('productForm').reset();
+ $('editId').value='';
+ $('formTitle').textContent='Cadastrar produto';
+ $('saveBtn').textContent='Salvar produto';
+ $('active').checked=true;
+ mainFiles=[];variants=[];removedMain=[];removedVariantPhotos={};
+ $('variants').innerHTML='';
+ $('mainPreview').innerHTML='';
+ $('savedMainPhotos').innerHTML='';
+ $('productMsg').textContent='';
+}
 $('cancelEdit').onclick=resetForm;
-$('productForm').onsubmit=async e=>{e.preventDefault();$('saveBtn').disabled=true;$('productMsg').textContent='Salvando...';try{let name=$('name').value.trim(),id=$('editId').value,payload={name,slug:name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now().toString(36),description:$('description').value.trim()||null,price:Number($('price').value),sale_price:$('sale').value?Number($('sale').value):null,category_id:$('category').value||null,is_active:$('active').checked,is_adult:$('adult').checked};let p;if(id){let{data,error}=await db.from('products').update(payload).eq('id',id).select('id').single();if(error)throw error;p=data}else{let{data,error}=await db.from('products').insert(payload).select('id').single();if(error)throw error;p=data}
-if(mainFiles.length)await saveImages('product_images',p.id,mainFiles,false);
-for(let v of variants){let variantId=v.id;if(variantId){let{error}=await db.from('product_variants').update(v.read()).eq('id',variantId);if(error)throw error}else{let{data,error}=await db.from('product_variants').insert({product_id:p.id,...v.read()}).select('id').single();if(error)throw error;variantId=data.id}if(v.files.length)await saveImages('variant_images',variantId,v.files,true)}
-$('productMsg').textContent='Produto salvo com sucesso!';resetForm();await loadAll()}catch(x){$('productMsg').textContent='Erro: '+x.message+' (verifique permissões do banco e Storage)'}finally{$('saveBtn').disabled=false}};
-async function getProductImage(productId,variantId){if(variantId){let{data:v}=await db.from('variant_images').select('storage_path').eq('variant_id',variantId).order('sort_order').limit(1).maybeSingle();if(v?.storage_path)return publicUrl(v.storage_path)}let{data:p}=await db.from('product_images').select('storage_path').eq('product_id',productId).order('sort_order').limit(1).maybeSingle();return p?.storage_path?publicUrl(p.storage_path):''}
-async function loadProducts(){let{data,error}=await db.from('products').select('id,name,price,sale_price,is_active').order('created_at',{ascending:false});if(error){$('productList').textContent=error.message;return}$('productList').innerHTML='';for(let p of(data||[])){let img=await getProductImage(p.id,null);let row=document.createElement('div');row.className='item-row';row.innerHTML=`${img?`<img class="thumb" src="${img}">`:'<div class="thumb"></div>'}<div class="details"><b>${esc(p.name)}</b><br><span class="muted">${money(p.sale_price??p.price)} · ${p.is_active?'Ativo':'Inativo'}</span></div><div class="actions"><button class="secondary">Editar</button><button class="secondary">Duplicar</button><button class="danger">Excluir</button></div>`;let[edit,dup,del]=row.querySelectorAll('button');edit.onclick=()=>editProduct(p.id);dup.onclick=()=>duplicateProduct(p.id);del.onclick=()=>deleteProduct(p.id);$('productList').append(row)}if(!(data||[]).length)$('productList').textContent='Nenhum produto cadastrado.'}
-async function editProduct(id){resetForm();let{data:p,error}=await db.from('products').select('*').eq('id',id).single();if(error)return alert(error.message);$('editId').value=id;$('formTitle').textContent='Editar produto';$('saveBtn').textContent='Salvar alterações';$('name').value=p.name;$('description').value=p.description||'';$('price').value=p.price;$('sale').value=p.sale_price??'';$('category').value=p.category_id||'';$('active').checked=p.is_active;$('adult').checked=p.is_adult;let{data:imgs}=await db.from('product_images').select('storage_path').eq('product_id',id).order('sort_order');(imgs||[]).forEach(x=>{let im=document.createElement('img');im.className='photo';im.src=publicUrl(x.storage_path);$('savedMainPhotos').append(im)});let{data:vs,error:ve}=await db.from('product_variants').select('*').eq('product_id',id);if(ve)alert(ve.message);for(let v of(vs||[]))addVariant(v);editing=true;go('produtos')}
-async function duplicateProduct(id){await editProduct(id);$('editId').value='';$('name').value+=' (cópia)';$('formTitle').textContent='Duplicar produto';$('saveBtn').textContent='Salvar cópia';editing=false;variants.forEach(v=>v.id=null)}
-async function deleteProduct(id){if(!confirm('Excluir este produto e suas variações?'))return;try{let{data:vs,error:ve}=await db.from('product_variants').select('id').eq('product_id',id);if(ve)throw ve;for(let v of(vs||[])){let{error}=await db.from('variant_images').delete().eq('variant_id',v.id);if(error)throw error}let{error:a}=await db.from('product_images').delete().eq('product_id',id);if(a)throw a;let{error:b}=await db.from('product_variants').delete().eq('product_id',id);if(b)throw b;let{error:c}=await db.from('products').delete().eq('id',id);if(c)throw c;await loadAll();alert('Produto excluído.')}catch(x){alert('Não foi possível excluir: '+x.message)}}
-async function loadStock(){let{data,error}=await db.from('product_variants').select('id,product_id,color,size,stock_quantity,is_active,products(name)').order('created_at',{ascending:false});if(error){$('stock').textContent=error.message;return}$('stock').innerHTML='';for(let v of(data||[])){let img=await getProductImage(v.product_id,v.id),el=document.createElement('div');el.className='stock-card';el.innerHTML=`<div class="item-row" style="border:0;padding:0">${img?`<img class="thumb" src="${img}">`:'<div class="thumb"></div>'}<div class="details"><b>${esc(v.products?.name||'Produto')}</b><br><span class="muted">Cor: ${esc(v.color||'—')} · Tamanho: ${esc(v.size||'—')}</span><br><span class="badge">${Number(v.stock_quantity)} unidades</span></div></div>`;$('stock').append(el)}if(!(data||[]).length)$('stock').textContent='Nenhuma variação cadastrada.'}
+
+$('productForm').onsubmit=async e=>{
+ e.preventDefault();
+ $('saveBtn').disabled=true;
+ notify('productMsg','Salvando produto...');
+ try{
+  const name=$('name').value.trim();
+  const id=$('editId').value;
+  const payload={
+   name,
+   slug:slugify(name)+'-'+Date.now().toString(36),
+   description:$('description').value.trim()||null,
+   price:Number($('price').value),
+   sale_price:$('sale').value?Number($('sale').value):null,
+   category_id:$('category').value||null,
+   is_active:$('active').checked,
+   is_adult:$('adult').checked
+  };
+  let product;
+  if(id){
+   const{data,error}=await db.from('products').update(payload).eq('id',id).select('id').single();
+   if(error)throw error;product=data;
+  }else{
+   const{data,error}=await db.from('products').insert(payload).select('id').single();
+   if(error)throw error;product=data;
+  }
+  if(mainFiles.length)await saveImages('product_images',product.id,mainFiles);
+  for(const v of variants){
+   let vid=v.id;
+   if(vid){
+    const{error}=await db.from('product_variants').update(v.read()).eq('id',vid);
+    if(error)throw error;
+   }else{
+    const{data,error}=await db.from('product_variants')
+     .insert({product_id:product.id,...v.read()}).select('id').single();
+    if(error)throw error;vid=data.id;
+   }
+   if(v.files.length)await saveImages('variant_images',vid,v.files,true);
+  }
+  resetForm();
+  notify('productMsg','Produto salvo com sucesso!');
+  await loadProducts();await loadStock();
+ }catch(err){
+  notify('productMsg','Erro ao salvar: '+err.message);
+ }finally{$('saveBtn').disabled=false}
+};
+
+async function getProductImage(productId,variantId){
+ if(variantId){
+  const{data}=await db.from('variant_images').select('storage_path')
+  .eq('variant_id',variantId).order('sort_order').limit(1).maybeSingle();
+  if(data?.storage_path)return publicUrl(data.storage_path);
+ }
+ const{data}=await db.from('product_images').select('storage_path')
+ .eq('product_id',productId).order('sort_order').limit(1).maybeSingle();
+ return data?.storage_path?publicUrl(data.storage_path):'';
+}
+
+async function loadProducts(){
+ const{data,error}=await db.from('products')
+ .select('id,name,price,sale_price,is_active,is_adult')
+ .order('created_at',{ascending:false});
+ if(error){$('productList').textContent=error.message;return}
+ $('productList').innerHTML='';
+ for(const p of(data||[])){
+  const img=await getProductImage(p.id,null);
+  const row=document.createElement('div');row.className='item-row';
+  row.innerHTML=`
+  ${img?`<img class="thumb" src="${img}">`:'<div class="thumb"></div>'}
+  <div class="details"><b>${esc(p.name)}</b><br>
+  <span class="muted">${money(p.sale_price??p.price)} · ${p.is_active?'Ativo':'Inativo'}</span></div>
+  <div class="actions"><button class="secondary">Editar</button>
+  <button class="secondary">Duplicar</button><button class="danger">Excluir</button></div>`;
+  const[edit,dup,del]=row.querySelectorAll('button');
+  edit.onclick=()=>editProduct(p.id);
+  dup.onclick=()=>duplicateProduct(p.id);
+  del.onclick=()=>deleteProduct(p.id);
+  $('productList').append(row);
+ }
+ if(!(data||[]).length)$('productList').textContent='Nenhum produto cadastrado.';
+}
+
+async function editProduct(id){
+ resetForm();
+ const{data:p,error}=await db.from('products').select('*').eq('id',id).single();
+ if(error)return alert(error.message);
+ $('editId').value=id;
+ $('formTitle').textContent='Editar produto';
+ $('saveBtn').textContent='Salvar alterações';
+ $('name').value=p.name;
+ $('description').value=p.description||'';
+ $('price').value=p.price;
+ $('sale').value=p.sale_price??'';
+ $('category').value=p.category_id||'';
+ $('active').checked=p.is_active;
+ $('adult').checked=p.is_adult;
+ const{data:imgs}=await db.from('product_images').select('storage_path')
+ .eq('product_id',id).order('sort_order');
+ (imgs||[]).forEach(x=>{
+  const im=document.createElement('img');im.className='photo';
+  im.src=publicUrl(x.storage_path);$('savedMainPhotos').append(im);
+ });
+ const{data:vs,error:ve}=await db.from('product_variants').select('*').eq('product_id',id);
+ if(ve)alert(ve.message);
+ for(const v of(vs||[]))addVariant(v);
+ go('produtos');
+}
+
+async function duplicateProduct(id){
+ await editProduct(id);
+ $('editId').value='';
+ $('name').value+=' (cópia)';
+ $('formTitle').textContent='Duplicar produto';
+ $('saveBtn').textContent='Salvar cópia';
+ variants.forEach(v=>v.id=null);
+}
+
+async function deleteProduct(id){
+ if(!confirm('Excluir este produto e suas variações?'))return;
+ try{
+  const{data:vs,error:ve}=await db.from('product_variants').select('id').eq('product_id',id);
+  if(ve)throw ve;
+  for(const v of(vs||[])){
+   const{error}=await db.from('variant_images').delete().eq('variant_id',v.id);
+   if(error)throw error;
+  }
+  const{error:a}=await db.from('product_images').delete().eq('product_id',id);if(a)throw a;
+  const{error:b}=await db.from('product_variants').delete().eq('product_id',id);if(b)throw b;
+  const{error:c}=await db.from('products').delete().eq('id',id);if(c)throw c;
+  await loadProducts();await loadStock();alert('Produto excluído.');
+ }catch(e){alert('Não foi possível excluir: '+e.message)}
+}
+
+async function loadStock(){
+ const{data,error}=await db.from('product_variants')
+ .select('id,product_id,color,size,stock_quantity,is_active,products(name)')
+ .order('created_at',{ascending:false});
+ if(error){$('stock').textContent=error.message;return}
+ $('stock').innerHTML='';
+ for(const v of(data||[])){
+  const img=await getProductImage(v.product_id,v.id);
+  const el=document.createElement('div');el.className='stock-card';
+  el.innerHTML=`
+  <div class="item-row">
+   ${img?`<img class="thumb" src="${img}">`:'<div class="thumb"></div>'}
+   <div class="details"><b>${esc(v.products?.name||'Produto')}</b><br>
+   <span class="muted">Cor: ${esc(v.color||'—')} · Tamanho: ${esc(v.size||'—')}</span><br>
+   <span class="badge">${Number(v.stock_quantity)} unidades</span></div>
+  </div>
+  <label>Alterar estoque</label>
+  <div class="grid"><input class="newStock" type="number" min="0" value="${Number(v.stock_quantity)}">
+  <button class="primary">Salvar estoque</button></div>`;
+  el.querySelector('button').onclick=async()=>{
+   const qty=Number(el.querySelector('.newStock').value);
+   if(qty<0)return alert('Quantidade inválida.');
+   const{error}=await db.from('product_variants').update({stock_quantity:qty}).eq('id',v.id);
+   if(error)alert(error.message);else{alert('Estoque atualizado.');loadStock()}
+  };
+  $('stock').append(el);
+ }
+ if(!(data||[]).length)$('stock').textContent='Nenhuma variação cadastrada.';
+}
 $('refreshStock').onclick=loadStock;
-async function loadOrders(){let{data:orders,error}=await db.from('orders').select('*').order('created_at',{ascending:false}).limit(100);if(error){$('orders').textContent=error.message;return}$('orders').innerHTML='';for(let o of(orders||[])){let{data:items,error:ie}=await db.from('order_items').select('id,product_id,variant_id,product_name,selected_color,selected_size,quantity,unit_price,line_total').eq('order_id',o.id);let card=document.createElement('div');card.className='order-card';card.innerHTML=`<div class="order-head"><div><b>Pedido #${esc(o.order_number)}</b><br><span class="muted">${esc(o.customer_name)} · ${esc(o.whatsapp)}</span></div><div><b>${money(o.total)}</b><br><span class="badge">${esc(o.order_status)}</span></div></div>`;if(ie){card.innerHTML+=`<p class="muted">Não foi possível carregar os itens: ${esc(ie.message)}</p>`}else{for(let it of(items||[])){let img=await getProductImage(it.product_id,it.variant_id),line=document.createElement('div');line.className='order-item';line.innerHTML=`${img?`<img src="${img}">`:'<div class="thumb"></div>'}<div><b>${esc(it.product_name)}</b><br><span class="muted">${esc(it.selected_color||'')} ${esc(it.selected_size||'')} · Qtd: ${it.quantity}</span><br>${money(it.line_total)}</div>`;card.append(line)}}$('orders').append(card)}if(!(orders||[]).length)$('orders').textContent='Nenhum pedido encontrado.'}
-async function dashboard(){let{data:o}=await db.from('orders').select('id,total,customer_user_id,order_number').order('created_at',{ascending:false}),{data:p}=await db.from('products').select('id');o=o||[];$('nOrders').textContent=o.length;$('nProducts').textContent=(p||[]).length;$('revenue').textContent=money(o.reduce((s,x)=>s+Number(x.total||0),0));$('customers').textContent=new Set(o.map(x=>x.customer_user_id).filter(Boolean)).size;$('recent').innerHTML=o.slice(0,5).map(x=>`<p>Pedido #${esc(x.order_number)} — ${money(x.total)}</p>`).join('')||'Nenhum pedido.';$('reports').textContent='Faturamento total registrado: '+money(o.reduce((s,x)=>s+Number(x.total||0),0))}
-</script></body></html>
+
+async function loadOrders(){
+ const{data:orders,error}=await db.from('orders').select('*')
+ .order('created_at',{ascending:false}).limit(100);
+ if(error){$('orders').textContent=error.message;return}
+ $('orders').innerHTML='';
+ for(const o of(orders||[])){
+  const{data:items,error:ie}=await db.from('order_items')
+  .select('id,product_id,variant_id,product_name,selected_color,selected_size,quantity,unit_price,line_total')
+  .eq('order_id',o.id);
+  const card=document.createElement('div');card.className='order-card';
+  card.innerHTML=`
+  <div class="order-head">
+   <div><b>Pedido #${esc(o.order_number||o.id)}</b><br>
+   <span class="muted">${esc(o.customer_name)} · ${esc(o.whatsapp)}</span><br>
+   <span class="muted">${esc(o.street)}, ${esc(o.house_number)} · ${esc(o.neighborhood)} · ${esc(o.city)} - ${esc(o.state)}</span></div>
+   <div><b>${money(o.total)}</b><br><span class="badge">${esc(o.order_status)}</span></div>
+  </div>
+  <p class="muted">Pagamento: ${esc(o.payment_method)} · Situação: ${esc(o.payment_status)}</p>
+  <div class="orderItems"></div>
+  <div class="grid">
+   <div><label>Status do pedido</label>
+   <select class="status">
+    ${['pending','confirmed','processing','shipped','delivered','cancelled'].map(s=>`<option value="${s}" ${o.order_status===s?'selected':''}>${({pending:'Pendente',confirmed:'Confirmado',processing:'Em preparação',shipped:'Enviado',delivered:'Entregue',cancelled:'Cancelado'})[s]}</option>`).join('')}
+   </select></div>
+   <div><label>Pagamento</label>
+   <select class="payment">
+    ${['pending','paid','refunded'].map(s=>`<option value="${s}" ${o.payment_status===s?'selected':''}>${({pending:'Pendente',paid:'Pago',refunded:'Estornado'})[s]}</option>`).join('')}
+   </select></div>
+  </div>
+  <div class="actions"><button class="primary saveStatus">Atualizar pedido</button></div>
+  <p class="muted">Subtotal: ${money(o.subtotal)} · Frete: ${money(o.shipping_amount)} · Total: ${money(o.total)}</p>`;
+  if(ie)card.querySelector('.orderItems').textContent='Erro ao carregar itens: '+ie.message;
+  else for(const it of(items||[])){
+   const img=await getProductImage(it.product_id,it.variant_id);
+   const line=document.createElement('div');line.className='order-item';
+   line.innerHTML=`${img?`<img src="${img}">`:'<div class="thumb"></div>'}
+   <div><b>${esc(it.product_name)}</b><br>
+   <span class="muted">${esc(it.selected_color||'')} ${esc(it.selected_size||'')} · Qtd: ${it.quantity}</span><br>
+   ${money(it.line_total)}</div>`;
+   card.querySelector('.orderItems').append(line);
+  }
+  card.querySelector('.saveStatus').onclick=async()=>{
+   const{error}=await db.from('orders').update({
+    order_status:card.querySelector('.status').value,
+    payment_status:card.querySelector('.payment').value
+   }).eq('id',o.id);
+   if(error)alert(error.message);
+   else{alert('Pedido atualizado.');loadOrders();dashboard()}
+  };
+  $('orders').append(card);
+ }
+ if(!(orders||[]).length)$('orders').textContent='Nenhum pedido encontrado.';
+}
+$('refreshOrders').onclick=loadOrders;
+
+async function dashboard(){
+ const[{data:o,error:oe},{data:p,error:pe}]=await Promise.all([
+  db.from('orders').select('id,total,customer_name,customer_user_id,order_number,order_status,created_at'),
+  db.from('products').select('id')
+ ]);
+ if(oe){console.error(oe);return}
+ if(pe){console.error(pe);return}
+ o=o||[];
+ $('nOrders').textContent=o.length;
+ $('nProducts').textContent=(p||[]).length;
+ $('revenue').textContent=money(o.filter(x=>x.order_status!=='cancelled').reduce((s,x)=>s+Number(x.total||0),0));
+ $('customers').textContent=new Set(o.map(x=>x.whatsapp).filter(Boolean)).size;
+ $('recent').innerHTML=o.slice(0,5).map(x=>`
+ <div class="item-row"><div class="details"><b>Pedido #${esc(x.order_number||x.id)}</b><br>
+ <span class="muted">${esc(x.customer_name)} · ${esc(x.order_status)}</span></div>
+ <b>${money(x.total)}</b></div>`).join('')||'Nenhum pedido registrado.';
+ const{count}=await db.from('product_reviews').select('*',{count:'exact',head:true}).eq('is_approved',false);
+ $('pendingCount').textContent=(count||0)+' avaliação(ões) aguardando aprovação.';
+}
+async function loadReviews(){
+ const{data,error}=await db.from('product_reviews')
+ .select('id,product_id,customer_name,rating,comment,created_at')
+ .eq('is_approved',false).order('created_at',{ascending:false});
+ if(error){$('reviews').textContent=error.message;return}
+ $('reviews').innerHTML='';
+ for(const r of(data||[])){
+  const card=document.createElement('div');card.className='review-card';
+  card.innerHTML=`<b>${esc(r.customer_name)}</b>
+  <p style="color:var(--gold)">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</p>
+  <p>${esc(r.comment)}</p>
+  <div class="actions"><button class="primary">Aprovar</button><button class="danger">Reprovar e excluir</button></div>`;
+  const[approve,reject]=card.querySelectorAll('button');
+  approve.onclick=async()=>{
+   const{error}=await db.from('product_reviews').update({is_approved:true}).eq('id',r.id);
+   if(error)alert(error.message);else{loadReviews();dashboard()}
+  };
+  reject.onclick=async()=>{
+   if(!confirm('Excluir esta avaliação?'))return;
+   const{error}=await db.from('product_reviews').delete().eq('id',r.id);
+   if(error)alert(error.message);else{loadReviews();dashboard()}
+  };
+  $('reviews').append(card);
+ }
+ if(!(data||[]).length)$('reviews').textContent='Nenhuma avaliação aguardando aprovação.';
+}
+async function loadReports(){
+ const{data,error}=await db.from('orders')
+ .select('order_number,total,order_status,payment_status,created_at')
+ .order('created_at',{ascending:false});
+ if(error){$('reports').textContent=error.message;return}
+ const list=data||[];
+ const valid=list.filter(x=>x.order_status!=='cancelled');
+ const paid=list.filter(x=>x.payment_status==='paid');
+ const total=valid.reduce((s,x)=>s+Number(x.total||0),0);
+ const paidTotal=paid.reduce((s,x)=>s+Number(x.total||0),0);
+ const pending=list.filter(x=>x.order_status==='pending').length;
+ $('reports').innerHTML=`
+ <div class="cards">
+  <div class="card">Pedidos<strong>${list.length}</strong></div>
+  <div class="card">Faturamento<strong>${money(total)}</strong></div>
+  <div class="card">Recebido<strong>${money(paidTotal)}</strong></div>
+  <div class="card">Pendentes<strong>${pending}</strong></div>
+ </div>
+ <h3>Histórico de pedidos</h3>
+ ${list.map(x=>`<div class="item-row"><div class="details">Pedido #${esc(x.order_number||'—')}<br><span class="muted">${new Date(x.created_at).toLocaleString('pt-BR')} · ${esc(x.order_status)}</span></div><b>${money(x.total)}</b></div>`).join('')||'Sem dados.'}`;
+}
+$('refreshAll').onclick=loadAll;
+</script>
+</body>
+</html>
