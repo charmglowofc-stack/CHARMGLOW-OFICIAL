@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -64,10 +64,7 @@ color:var(--wine);
 font-size:24px
 }
 
-.brand{
-text-align:center;
-color:var(--wine)
-}
+.brand{text-align:center;color:var(--wine)}
 
 .brand-mark{
 width:43px;
@@ -106,17 +103,20 @@ color:var(--wine);
 margin:0 17px
 }
 
+/* BANNER */
+
 .hero{
 max-width:1400px;
 margin:24px auto;
 background:var(--wine);
 color:white;
-min-height:440px;
-padding:65px 7%;
+min-height:390px;
+padding:55px 7%;
 display:grid;
-grid-template-columns:1fr 1fr;
+grid-template-columns:1.1fr .9fr;
 align-items:center;
-gap:20px
+gap:20px;
+overflow:hidden
 }
 
 .eyebrow{
@@ -127,7 +127,7 @@ color:var(--gold)
 
 .hero h1{
 font:normal clamp(40px,5vw,68px)/1.1 Georgia;
-margin:25px 0
+margin:22px 0
 }
 
 .hero p{
@@ -161,7 +161,7 @@ place-items:center
 }
 
 .circle{
-width:min(320px,75vw);
+width:min(300px,75%);
 aspect-ratio:1;
 border:1px solid #bd9b6980;
 border-radius:50%;
@@ -191,6 +191,8 @@ font-size:9px;
 letter-spacing:4px
 }
 
+/* SEÇÕES */
+
 .section{
 max-width:1300px;
 margin:70px auto;
@@ -219,32 +221,7 @@ font-size:13px;
 color:var(--muted)
 }
 
-.categories{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:12px
-}
-
-.category{
-padding:30px 10px;
-background:var(--pink);
-border:1px solid #ead9df;
-color:var(--wine);
-text-align:center
-}
-
-.category strong{
-font-size:12px;
-letter-spacing:2px;
-font-weight:normal
-}
-
-.category span{
-display:block;
-font:30px Georgia;
-color:var(--gold);
-margin-bottom:12px
-}
+/* COLEÇÃO */
 
 .toolbar{
 display:flex;
@@ -362,6 +339,8 @@ color:var(--wine);
 grid-column:1/-1
 }
 
+/* BENEFÍCIOS */
+
 .benefits{
 display:grid;
 grid-template-columns:repeat(4,1fr);
@@ -416,6 +395,8 @@ border-radius:40px;
 z-index:15;
 font-size:12px
 }
+
+/* MODAIS */
 
 .overlay{
 display:none;
@@ -567,6 +548,8 @@ border-bottom:1px solid var(--line);
 font-size:12px
 }
 
+/* RESPONSIVIDADE */
+
 @media(max-width:900px){
 .products{grid-template-columns:repeat(3,1fr)}
 }
@@ -597,18 +580,61 @@ letter-spacing:2px
 
 nav.desktop{display:none}
 
+/* BANNER HORIZONTAL NO CELULAR */
+
 .hero{
 margin:10px;
-padding:38px 22px;
-grid-template-columns:1fr;
-gap:28px
+min-height:0;
+height:245px;
+padding:20px 15px;
+grid-template-columns:1.2fr .8fr;
+gap:5px;
+align-items:center
 }
 
-.hero h1{font-size:43px}
+.hero .eyebrow{
+font-size:7px;
+letter-spacing:1px
+}
 
-.circle{width:220px}
+.hero h1{
+font-size:clamp(23px,6vw,34px);
+line-height:1.12;
+margin:12px 0
+}
 
-.circle strong{font-size:75px}
+.hero p{
+font-size:10px;
+line-height:1.5;
+margin:8px 0 12px
+}
+
+.hero .btn{
+padding:10px 12px;
+font-size:8px;
+letter-spacing:1px
+}
+
+.hero-art{
+min-width:0
+}
+
+.circle{
+width:100%;
+max-width:155px
+}
+
+.circle:before{inset:10px}
+
+.circle strong{font-size:clamp(45px,12vw,65px)}
+
+.circle small{
+font-size:6px;
+letter-spacing:1px;
+bottom:18px
+}
+
+/* FIM DO BANNER */
 
 .section{
 margin:45px auto;
@@ -616,8 +642,6 @@ padding:0 12px
 }
 
 .heading h2{font-size:29px}
-
-.categories{grid-template-columns:repeat(2,1fr)}
 
 .products{
 grid-template-columns:repeat(2,minmax(0,1fr));
@@ -641,8 +665,25 @@ padding:25px 14px;
 margin:10px auto
 }
 
-.search{width:100%}
+.search{
+width:100%;
+min-width:0
+}
 
+.filters button{
+padding:9px 11px;
+font-size:10px
+}
+
+}
+
+@media(max-width:360px){
+.hero{height:220px;padding:14px 10px}
+.hero h1{font-size:22px}
+.hero p{font-size:9px}
+.hero .eyebrow{font-size:6px}
+.circle{max-width:125px}
+.circle strong{font-size:43px}
 }
 </style>
 </head>
@@ -650,10 +691,9 @@ margin:10px auto
 <body>
 
 <header class="top">
-
 <div class="header">
 
-<button class="icon" id="menuOpen">☰</button>
+<button class="icon" id="menuOpen" aria-label="Abrir menu">☰</button>
 
 <a href="#inicio" class="brand">
 <div class="brand-mark">CG</div>
@@ -662,7 +702,7 @@ margin:10px auto
 </a>
 
 <div class="header-right">
-<button class="icon" id="cartOpen">
+<button class="icon" id="cartOpen" aria-label="Abrir carrinho">
 🛍 <span id="cartCount">0</span>
 </button>
 </div>
@@ -671,16 +711,13 @@ margin:10px auto
 
 <nav class="desktop">
 <a href="#inicio">INÍCIO</a>
-<a href="#categorias">CATEGORIAS</a>
 <a href="#colecao">COLEÇÃO</a>
 <a href="#ofertas">OFERTAS</a>
 <a href="#rodape">CONTATO</a>
 </nav>
-
 </header>
 
 <div class="drawer" id="drawer">
-
 <div class="drawer-content">
 
 <button class="close" id="menuClose">×</button>
@@ -690,7 +727,6 @@ CHARMGLOW OFC
 </h2>
 
 <a href="#inicio">Início</a>
-<a href="#categorias">Categorias</a>
 <a href="#colecao">Coleção</a>
 <a href="#ofertas">Ofertas</a>
 <a href="#rodape">Contato</a>
@@ -702,7 +738,6 @@ CHARMGLOW OFC
 <main>
 
 <section class="hero" id="inicio">
-
 <div>
 
 <span class="eyebrow">CHARMGLOW OFC · LIFESTYLE BOUTIQUE</span>
@@ -724,20 +759,9 @@ para expressar sua personalidade.
 <small>CHARMGLOW OFC</small>
 </div>
 </div>
-
 </section>
 
-<section class="section" id="categorias">
-
-<div class="heading">
-<span>CURADORIA ESPECIAL</span>
-<h2>Categorias</h2>
-<p>Explore nossas seleções.</p>
-</div>
-
-<div class="categories" id="categoryCards"></div>
-
-</section>
+<!-- CATEGORIAS GRANDES REMOVIDAS -->
 
 <section class="section" id="colecao">
 
@@ -759,8 +783,6 @@ Carregando produtos...
 <p class="notice" id="errorMessage"></p>
 
 </section>
-
-<!-- SEÇÃO DE OFERTAS -->
 
 <section class="section" id="ofertas">
 
@@ -819,13 +841,9 @@ Carregando ofertas...
 <footer id="rodape">
 
 <div class="brand-mark">CG</div>
-
-<div class="brand-name" style="color:white">
-CHARMGLOW OFC
-</div>
+<div class="brand-name" style="color:white">CHARMGLOW OFC</div>
 
 <p>Elegância, beleza e personalidade.</p>
-
 <p>© 2026 CHARMGLOW OFC · Todos os direitos reservados.</p>
 
 </footer>
@@ -835,80 +853,36 @@ CHARMGLOW OFC
 </a>
 
 <div class="overlay" id="productBg">
-
 <div class="modal">
-
 <button class="close" data-close="productBg">×</button>
-
 <div id="productDetail"></div>
-
 </div>
 </div>
 
 <div class="overlay" id="cartBg">
-
 <div class="modal" style="max-width:600px">
 
 <button class="close" data-close="cartBg">×</button>
 
-<h2 style="font:30px Georgia;color:var(--wine)">
-Meu carrinho
-</h2>
+<h2 style="font:30px Georgia;color:var(--wine)">Meu carrinho</h2>
 
 <div id="cartItems"></div>
-
 <h3 id="cartTotal" style="color:var(--wine)"></h3>
 
 <form id="checkoutForm">
 
-<div class="field">
-<label>Nome completo</label>
-<input id="customerName" required maxlength="120">
-</div>
-
-<div class="field">
-<label>WhatsApp / telefone</label>
-<input id="customerPhone" type="tel" required>
-</div>
-
-<div class="field">
-<label>CEP</label>
-<input id="postalCode" required>
-</div>
-
-<div class="field">
-<label>Rua e endereço completo</label>
-<input id="street" required>
-</div>
-
-<div class="field">
-<label>Número</label>
-<input id="houseNumber" required>
-</div>
-
-<div class="field">
-<label>Bairro</label>
-<input id="neighborhood" required>
-</div>
-
-<div class="field">
-<label>Cidade</label>
-<input id="city" required>
-</div>
-
-<div class="field">
-<label>Estado (UF)</label>
-<input id="state" maxlength="2" required>
-</div>
-
-<div class="field">
-<label>Complemento (opcional)</label>
-<input id="complement">
-</div>
+<div class="field"><label>Nome completo</label><input id="customerName" required maxlength="120"></div>
+<div class="field"><label>WhatsApp / telefone</label><input id="customerPhone" type="tel" required></div>
+<div class="field"><label>CEP</label><input id="postalCode" required></div>
+<div class="field"><label>Rua e endereço completo</label><input id="street" required></div>
+<div class="field"><label>Número</label><input id="houseNumber" required></div>
+<div class="field"><label>Bairro</label><input id="neighborhood" required></div>
+<div class="field"><label>Cidade</label><input id="city" required></div>
+<div class="field"><label>Estado (UF)</label><input id="state" maxlength="2" required></div>
+<div class="field"><label>Complemento (opcional)</label><input id="complement"></div>
 
 <div class="field">
 <label>Forma de pagamento</label>
-
 <select id="paymentMethod" required>
 <option value="">Selecione</option>
 <option>Pix</option>
@@ -916,210 +890,104 @@ Meu carrinho
 <option>Dinheiro</option>
 <option>A combinar</option>
 </select>
-
 </div>
 
-<button class="btn" id="checkoutButton">
-FINALIZAR PELO WHATSAPP
-</button>
-
+<button class="btn" id="checkoutButton">FINALIZAR PELO WHATSAPP</button>
 <p class="notice" id="checkoutMessage"></p>
 
 </form>
-
 </div>
 </div>
 
 <script type="module">
-
 import{createClient}from'https://esm.sh/@supabase/supabase-js@2';
 
 const SUPABASE_URL='https://midaswvhuhgxqchhmscc.supabase.co';
-
 const SUPABASE_KEY='sb_publishable_dJOJutXiiAs-Oq8CN5wmLw_RKgJ0ANz';
-
 const BUCKET='produtos';
-
 const WHATSAPP='5575981870506';
 
 const db=createClient(SUPABASE_URL,SUPABASE_KEY);
-
 const $=id=>document.getElementById(id);
 
 const money=n=>Number(n||0).toLocaleString('pt-BR',{
-style:'currency',
-currency:'BRL'
+style:'currency',currency:'BRL'
 });
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
 }[c]));
 
-let products=[];
-let categories=[];
-let cart=[];
-let activeProduct=null;
-let selectedCategory='all';
-let searchTerm='';
+let products=[],categories=[],cart=[],activeProduct=null;
+let selectedCategory='all',searchTerm='';
 
 function image(path){
-
 if(!path)return '';
-
 if(/^https?:\/\//i.test(path))return path;
-
 return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
-
 }
 
 function productPrice(p){
 return Number(p.sale_price||p.price||0);
 }
 
-/* PRODUTOS */
+/* PRODUTO DETALHADO */
 
 function open(id){
 
 activeProduct=products.find(p=>p.id===id);
-
 if(!activeProduct)return;
 
 const p=activeProduct;
-
 const colors=[...new Set(p.variants.map(v=>v.color).filter(Boolean))];
-
 const sizes=[...new Set(p.variants.map(v=>v.size).filter(Boolean))];
 
 $('productDetail').innerHTML=`
-
 <div class="detail">
-
 <div>
-
-<img class="detail-img" id="detailImage"
-src="${esc(p.images[0]||'')}"
-alt="${esc(p.name)}">
-
-<div class="thumbs">
-${p.images.map(url=>`
-<img src="${esc(url)}" data-url="${esc(url)}">
-`).join('')}
+<img class="detail-img" id="detailImage" src="${esc(p.images[0]||'')}" alt="${esc(p.name)}">
+<div class="thumbs">${p.images.map(url=>`<img src="${esc(url)}" data-url="${esc(url)}">`).join('')}</div>
 </div>
-
-</div>
-
 <div>
-
 <span class="eyebrow">CHARMGLOW OFC</span>
-
-<h2 style="font:30px Georgia;color:var(--wine)">
-${esc(p.name)}
-</h2>
-
-<div class="price">
-${p.sale_price?
-`<span class="old">${money(p.price)}</span>`:''}
-${money(productPrice(p))}
-</div>
-
+<h2 style="font:30px Georgia;color:var(--wine)">${esc(p.name)}</h2>
+<div class="price">${p.sale_price?`<span class="old">${money(p.price)}</span>`:''}${money(productPrice(p))}</div>
 <p class="notice">${esc(p.description||'')}</p>
 
-${colors.length?`
-<div class="field">
-<label>Cor</label>
-<select id="colorChoice">
-<option value="">Escolha uma cor</option>
-${colors.map(x=>`
-<option value="${esc(x)}">${esc(x)}</option>
-`).join('')}
-</select>
-</div>`:''}
+${colors.length?`<div class="field"><label>Cor</label><select id="colorChoice"><option value="">Escolha uma cor</option>${colors.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></div>`:''}
 
-${sizes.length?`
-<div class="field">
-<label>Tamanho</label>
-<select id="sizeChoice">
-<option value="">Escolha um tamanho</option>
-${sizes.map(x=>`
-<option value="${esc(x)}">${esc(x)}</option>
-`).join('')}
-</select>
-</div>`:''}
+${sizes.length?`<div class="field"><label>Tamanho</label><select id="sizeChoice"><option value="">Escolha um tamanho</option>${sizes.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></div>`:''}
 
-<p class="notice" id="stockInfo">
-Selecione as opções.
-</p>
+<p class="notice" id="stockInfo">Selecione as opções.</p>
 
 <div class="field">
-
 <label>Quantidade</label>
-
 <div class="quantity">
-
 <button type="button" id="minus">−</button>
-
 <strong id="qty">1</strong>
-
 <button type="button" id="plus">+</button>
-
+</div>
 </div>
 
-</div>
-
-<button class="btn" id="addCart">
-ADICIONAR AO CARRINHO
-</button>
-
+<button class="btn" id="addCart">ADICIONAR AO CARRINHO</button>
 </div>
 </div>
 
 <div style="border-top:1px solid var(--line);margin-top:25px;padding-top:15px">
-
-<h3 style="font:22px Georgia;color:var(--wine)">
-Avaliações
-</h3>
-
+<h3 style="font:22px Georgia;color:var(--wine)">Avaliações</h3>
 <div id="reviewList">Carregando...</div>
-
-<h3 style="font:22px Georgia;color:var(--wine)">
-Deixe sua avaliação
-</h3>
+<h3 style="font:22px Georgia;color:var(--wine)">Deixe sua avaliação</h3>
 
 <form id="reviewForm">
-
-<div class="field">
-<label>Seu nome</label>
-<input id="reviewName" required maxlength="100">
-</div>
-
-<div class="field">
-<label>Nota</label>
-<select id="reviewRating">
-<option value="5">★★★★★ 5</option>
-<option value="4">★★★★ 4</option>
-<option value="3">★★★ 3</option>
-<option value="2">★★ 2</option>
-<option value="1">★ 1</option>
-</select>
-</div>
-
-<div class="field">
-<label>Comentário</label>
-<textarea id="reviewComment" required maxlength="1500"></textarea>
-</div>
-
+<div class="field"><label>Seu nome</label><input id="reviewName" required maxlength="100"></div>
+<div class="field"><label>Nota</label><select id="reviewRating">
+<option value="5">★★★★★ 5</option><option value="4">★★★★ 4</option><option value="3">★★★ 3</option><option value="2">★★ 2</option><option value="1">★ 1</option>
+</select></div>
+<div class="field"><label>Comentário</label><textarea id="reviewComment" required maxlength="1500"></textarea></div>
 <button class="btn">ENVIAR AVALIAÇÃO</button>
-
 <p id="reviewMessage" class="notice"></p>
-
 </form>
-
-</div>
-`;
+</div>`;
 
 $('productBg').classList.add('show');
 
@@ -1140,7 +1008,6 @@ $('qty').textContent=quantity;
 };
 
 function getVariant(){
-
 let color=$('colorChoice')?.value||'';
 let size=$('sizeChoice')?.value||'';
 
@@ -1150,20 +1017,12 @@ return p.variants.find(v=>
 (!v.color||v.color===color)&&
 (!v.size||v.size===size)
 )||null;
-
 }
 
 function check(){
-
 let v=getVariant();
-
-$('stockInfo').textContent=v?
-'Estoque disponível: '+v.stock_quantity:
-'Selecione as opções.';
-
-$('addCart').disabled=
-p.variants.length>0&&(!v||Number(v.stock_quantity)<1);
-
+$('stockInfo').textContent=v?'Estoque disponível: '+v.stock_quantity:'Selecione as opções.';
+$('addCart').disabled=p.variants.length>0&&(!v||Number(v.stock_quantity)<1);
 }
 
 ['colorChoice','sizeChoice'].forEach(id=>{
@@ -1173,11 +1032,10 @@ if($(id))$(id).onchange=check;
 check();
 
 $('addCart').onclick=()=>{
-
 let v=getVariant();
 
 if(p.variants.length&&!v){
-alert('Selecione cor e tamanho.');
+alert('Selecione as opções disponíveis.');
 return;
 }
 
@@ -1186,217 +1044,105 @@ alert('Estoque disponível: '+v.stock_quantity);
 return;
 }
 
-let old=cart.find(x=>
-x.id===p.id&&
-x.variant_id===(v?.id||null)
-);
+let old=cart.find(x=>x.id===p.id&&x.variant_id===(v?.id||null));
 
 if(old){
-
 if(v&&old.qty+quantity>Number(v.stock_quantity)){
 alert('Estoque insuficiente.');
 return;
 }
-
 old.qty+=quantity;
-
 }else{
-
 cart.push({
-id:p.id,
-variant_id:v?.id||null,
-name:p.name,
-price:productPrice(p),
-qty:quantity,
-color:v?.color||'',
-size:v?.size||''
+id:p.id,variant_id:v?.id||null,name:p.name,
+price:productPrice(p),qty:quantity,
+color:v?.color||'',size:v?.size||''
 });
-
 }
 
 updateCart();
-
 $('productBg').classList.remove('show');
-
 };
 
 $('reviewForm').onsubmit=async e=>{
-
 e.preventDefault();
-
 $('reviewMessage').textContent='Enviando...';
 
 let{error}=await db.from('product_reviews').insert({
-
 product_id:p.id,
 customer_name:$('reviewName').value.trim(),
 rating:Number($('reviewRating').value),
 comment:$('reviewComment').value.trim(),
 is_approved:false
-
 });
 
-$('reviewMessage').textContent=error?
-'Não foi possível enviar.':
-'Avaliação enviada para aprovação.';
-
+$('reviewMessage').textContent=error?'Não foi possível enviar.':'Avaliação enviada para aprovação.';
 if(!error)$('reviewForm').reset();
-
 };
 
 loadReviews(p.id);
-
 }
 
 /* AVALIAÇÕES */
 
 async function loadReviews(id){
-
-const{data,error}=await db
-.from('product_reviews')
+const{data,error}=await db.from('product_reviews')
 .select('customer_name,rating,comment')
 .eq('product_id',id)
 .eq('is_approved',true)
 .order('created_at',{ascending:false});
 
-$('reviewList').innerHTML=error?
-'Avaliações indisponíveis.':
+$('reviewList').innerHTML=error?'Avaliações indisponíveis.':
 (data||[]).map(r=>`
-
 <div class="review">
-
 <b>${esc(r.customer_name)}</b>
-
-<div class="stars">
-${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}
-</div>
-
+<div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
 <p>${esc(r.comment)}</p>
-
-</div>
-
-`).join()||'<p class="notice">Seja a primeira pessoa a avaliar!</p>';
-
+</div>`).join()||'<p class="notice">Seja a primeira pessoa a avaliar!</p>';
 }
 
-/* LISTAGEM DE PRODUTOS */
+/* COLEÇÃO */
 
 function render(){
-
 let list=products.filter(p=>
 (selectedCategory==='all'||p.category_id===selectedCategory)&&
 (!searchTerm||(p.name+' '+(p.description||'')).toLowerCase().includes(searchTerm))
 );
 
-$('products').innerHTML=list.length?
-list.map(p=>`
-
+$('products').innerHTML=list.length?list.map(p=>`
 <article class="product" data-id="${esc(p.id)}">
-
-<img src="${esc(p.images[0]||'')}"
-alt="${esc(p.name)}"
-onerror="this.style.opacity='.15'">
-
+<img src="${esc(p.images[0]||'')}" alt="${esc(p.name)}" onerror="this.style.opacity='.15'">
 <div class="product-info">
-
 <h3>${esc(p.name)}</h3>
-
-<div class="price">
-
-${p.sale_price?
-`<span class="old">${money(p.price)}</span>`:''}
-
-${money(productPrice(p))}
-
-</div>
-
+<div class="price">${p.sale_price?`<span class="old">${money(p.price)}</span>`:''}${money(productPrice(p))}</div>
 <small>VER DETALHES →</small>
-
 </div>
-
-</article>
-
-`).join(''):
-
-'<p class="notice">Nenhum produto encontrado.</p>';
+</article>`).join(''):'<p class="notice">Nenhum produto encontrado.</p>';
 
 $('products').querySelectorAll('.product').forEach(x=>{
 x.onclick=()=>open(x.dataset.id);
 });
-
 }
 
-/* CATEGORIAS */
-
-function renderCategories(){
-
-const icons=['✧','◇','♡','❀','☆','♢','✦','○'];
-
-$('categoryCards').innerHTML=categories.map((c,i)=>`
-
-<button class="category" data-id="${esc(c.id)}">
-
-<span>${icons[i%icons.length]}</span>
-
-<strong>${esc(c.name)}</strong>
-
-</button>
-
-`).join('')||'<p>Em breve.</p>';
-
-$('categoryCards').querySelectorAll('button').forEach(b=>{
-
-b.onclick=()=>{
-
-selectedCategory=b.dataset.id;
-
-renderFilters();
-render();
-
-location.hash='colecao';
-
-};
-
-});
-
-}
-
-/* FILTROS */
+/* FILTROS DE CATEGORIA */
 
 function renderFilters(){
-
 $('filters').innerHTML=`
-
-<button data-id="all"
-class="${selectedCategory==='all'?'active':''}">
-Todos
-</button>
-
+<button data-id="all" class="${selectedCategory==='all'?'active':''}">Todos</button>
 `+categories.map(c=>`
-
-<button data-id="${esc(c.id)}"
-class="${selectedCategory===c.id?'active':''}">
-${esc(c.name)}
-</button>
-
+<button data-id="${esc(c.id)}" class="${selectedCategory===c.id?'active':''}">${esc(c.name)}</button>
 `).join('');
 
 $('filters').querySelectorAll('button').forEach(b=>{
-
 b.onclick=()=>{
-
 selectedCategory=b.dataset.id;
-
 renderFilters();
 render();
-
 };
-
 });
-
 }
 
-/* OFERTAS */
+/* OFERTAS AUTOMÁTICAS */
 
 function renderOffers(){
 
@@ -1410,107 +1156,55 @@ Number(p.sale_price)<Number(p.price)
 const container=$('offerProducts');
 
 if(!offers.length){
-
 container.innerHTML=`
-
 <div class="offer-empty">
-
-<h3 style="font:24px Georgia">
-Nenhuma oferta disponível no momento.
-</h3>
-
-<p>
-Volte em breve para conferir nossas novidades!
-</p>
-
-</div>
-
-`;
-
+<h3 style="font:24px Georgia">Nenhuma oferta disponível no momento.</h3>
+<p>Volte em breve para conferir nossas novidades!</p>
+</div>`;
 return;
-
 }
 
 container.innerHTML=offers.map(p=>{
-
-const discount=Math.round(
-(1-Number(p.sale_price)/Number(p.price))*100
-);
+const discount=Math.round((1-Number(p.sale_price)/Number(p.price))*100);
 
 return`
-
 <article class="product" data-offer="${esc(p.id)}">
-
 <div style="position:relative">
-
-<img src="${esc(p.images[0]||'')}"
-alt="${esc(p.name)}"
-onerror="this.style.opacity='.15'">
-
-<span class="offer-badge">
--${discount}%
-</span>
-
+<img src="${esc(p.images[0]||'')}" alt="${esc(p.name)}" onerror="this.style.opacity='.15'">
+<span class="offer-badge">-${discount}%</span>
 </div>
-
 <div class="product-info">
-
 <h3>${esc(p.name)}</h3>
-
 <div>
-
-<span class="offer-old">
-${money(p.price)}
-</span>
-
-<span class="offer-price">
-${money(p.sale_price)}
-</span>
-
+<span class="offer-old">${money(p.price)}</span>
+<span class="offer-price">${money(p.sale_price)}</span>
 </div>
-
 <small>APROVEITE A OFERTA →</small>
-
 </div>
-
-</article>
-
-`;
-
+</article>`;
 }).join('');
 
 container.querySelectorAll('[data-offer]').forEach(card=>{
-
 card.onclick=()=>open(card.dataset.offer);
-
 });
-
 }
 
-/* CARREGAMENTO DO SUPABASE */
+/* CARREGAR SUPABASE */
 
 async function loadStore(){
 
 const [p,c,i,v]=await Promise.all([
+db.from('products').select('id,name,description,price,sale_price,category_id,is_active,is_adult')
+.eq('is_active',true).order('created_at',{ascending:false}),
 
-db.from('products')
-.select('id,name,description,price,sale_price,category_id,is_active,is_adult')
-.eq('is_active',true)
-.order('created_at',{ascending:false}),
+db.from('categories').select('id,name,is_active,sort_order')
+.eq('is_active',true).order('sort_order'),
 
-db.from('categories')
-.select('id,name,is_active,sort_order')
-.eq('is_active',true)
+db.from('product_images').select('product_id,storage_path,sort_order')
 .order('sort_order'),
 
-db.from('product_images')
-.select('product_id,storage_path,sort_order')
-.order('sort_order'),
-
-db.from('product_variants')
-.select('id,product_id,color,size,stock_quantity,is_active')
+db.from('product_variants').select('id,product_id,color,size,stock_quantity,is_active')
 .eq('is_active',true)
-
 ]);
 
 if(p.error)throw p.error;
@@ -1520,242 +1214,147 @@ if(v.error)throw v.error;
 
 const imgs={},vars={};
 
-(i.data||[]).forEach(x=>
-(imgs[x.product_id]??=[]).push(image(x.storage_path))
-);
+(i.data||[]).forEach(x=>(imgs[x.product_id]??=[]).push(image(x.storage_path)));
+(v.data||[]).forEach(x=>(vars[x.product_id]??=[]).push(x));
 
-(v.data||[]).forEach(x=>
-(vars[x.product_id]??=[]).push(x)
-);
-
-products=(p.data||[])
-.filter(x=>!x.is_adult)
-.map(x=>({
-
+products=(p.data||[]).filter(x=>!x.is_adult).map(x=>({
 ...x,
 images:imgs[x.id]||[],
 variants:vars[x.id]||[]
-
 }));
 
 categories=c.data||[];
 
-renderCategories();
 renderFilters();
 render();
 renderOffers();
-
 }
 
 /* CARRINHO */
 
 function updateCart(){
 
-$('cartCount').textContent=
-cart.reduce((s,x)=>s+x.qty,0);
+$('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
 
-$('cartItems').innerHTML=cart.length?
-
-cart.map((x,i)=>`
-
+$('cartItems').innerHTML=cart.length?cart.map((x,i)=>`
 <div class="cart-row">
-
 <span>
-
 <b>${esc(x.name)}</b><br>
-
-Cor: ${esc(x.color||'—')}
-· Tamanho: ${esc(x.size||'—')}
-
-<br>
-
+Cor: ${esc(x.color||'—')} · Tamanho: ${esc(x.size||'—')}<br>
 Quantidade: ${x.qty}
-
 </span>
-
 <b>${money(x.price*x.qty)}</b>
-
 <button data-remove="${i}">×</button>
-
-</div>
-
-`).join():
-
-'<p class="notice">Seu carrinho está vazio.</p>';
+</div>`).join():'<p class="notice">Seu carrinho está vazio.</p>';
 
 $('cartItems').querySelectorAll('[data-remove]').forEach(b=>{
-
 b.onclick=()=>{
-
 cart.splice(Number(b.dataset.remove),1);
-
 updateCart();
-
 };
-
 });
 
-$('cartTotal').textContent='Total: '+
-money(cart.reduce((s,x)=>s+x.price*x.qty,0));
-
+$('cartTotal').textContent='Total: '+money(cart.reduce((s,x)=>s+x.price*x.qty,0));
 }
 
 /* PESQUISA */
 
 $('search').oninput=()=>{
-
 searchTerm=$('search').value.toLowerCase().trim();
-
 render();
-
 };
 
 /* ABRIR CARRINHO */
 
 $('cartOpen').onclick=()=>{
-
 $('cartBg').classList.add('show');
-
 updateCart();
-
 };
 
-/* FINALIZAÇÃO DO PEDIDO */
+/* FINALIZAR PEDIDO */
 
 $('checkoutForm').onsubmit=async e=>{
 
 e.preventDefault();
 
 if(!cart.length){
-
 alert('Seu carrinho está vazio.');
-
 return;
-
 }
 
 const btn=$('checkoutButton');
-
 btn.disabled=true;
 btn.textContent='REGISTRANDO PEDIDO...';
-
 $('checkoutMessage').textContent='Salvando seu pedido. Aguarde...';
 
 try{
 
 const ids=[...new Set(cart.map(x=>x.id))];
 
-const{data:current,error:pe}=await db
-.from('products')
+const{data:current,error:pe}=await db.from('products')
 .select('id,name,price,sale_price,is_active')
 .in('id',ids);
 
 if(pe)throw pe;
-
-if((current||[]).length!==ids.length)
-throw Error('Um produto não está mais disponível.');
+if((current||[]).length!==ids.length)throw Error('Um produto não está mais disponível.');
 
 for(const item of cart){
-
 if(item.variant_id){
-
-const{data:v,error}=await db
-.from('product_variants')
+const{data:v,error}=await db.from('product_variants')
 .select('stock_quantity,is_active')
-.eq('id',item.variant_id)
-.single();
+.eq('id',item.variant_id).single();
 
 if(error)throw error;
-
-if(!v.is_active||Number(v.stock_quantity)<item.qty)
-throw Error('Estoque insuficiente para '+item.name);
-
+if(!v.is_active||Number(v.stock_quantity)<item.qty)throw Error('Estoque insuficiente para '+item.name);
 }
-
 }
 
 const subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0);
 
 const customer={
-
 customer_name:$('customerName').value.trim(),
-
 whatsapp:$('customerPhone').value.trim(),
-
 postal_code:$('postalCode').value.trim(),
-
 street:$('street').value.trim(),
-
 house_number:$('houseNumber').value.trim(),
-
 neighborhood:$('neighborhood').value.trim(),
-
 city:$('city').value.trim(),
-
 state:$('state').value.trim().toUpperCase(),
-
 complement:$('complement').value.trim()||null
-
 };
 
 const orderPayload={
-
 ...customer,
-
 payment_method:$('paymentMethod').value,
-
 payment_status:'pending',
-
 order_status:'pending',
-
 subtotal,
-
 shipping_amount:0,
-
 total:subtotal
-
 };
 
-const{data:order,error:oe}=await db
-.from('orders')
-.insert(orderPayload)
-.select('id,order_number')
-.single();
+const{data:order,error:oe}=await db.from('orders')
+.insert(orderPayload).select('id,order_number').single();
 
 if(oe)throw oe;
 
 const itemRows=cart.map(x=>({
-
 order_id:order.id,
-
 product_id:x.id,
-
 variant_id:x.variant_id,
-
 product_name:x.name,
-
 selected_color:x.color||null,
-
 selected_size:x.size||null,
-
 quantity:x.qty,
-
 unit_price:x.price,
-
 line_total:x.price*x.qty
-
 }));
 
-const{error:ie}=await db
-.from('order_items')
-.insert(itemRows);
+const{error:ie}=await db.from('order_items').insert(itemRows);
 
 if(ie){
-
 await db.from('orders').delete().eq('id',order.id);
-
 throw ie;
-
 }
 
 const lines=cart.map(x=>
@@ -1763,138 +1362,80 @@ const lines=cart.map(x=>
 ).join('\n');
 
 const address=[
-
 customer.street+', '+customer.house_number,
-
 customer.neighborhood,
-
 customer.city+' - '+customer.state,
-
 'CEP: '+customer.postal_code,
-
 customer.complement
-
 ].filter(Boolean).join(', ');
 
 const message=
-
 'Olá! Quero confirmar meu pedido na CHARMGLOW OFC.\n\n'+
-
 'Pedido: #'+(order.order_number||order.id)+'\n'+
-
 'Cliente: '+customer.customer_name+'\n'+
-
 'Telefone: '+customer.whatsapp+'\n'+
-
 'Endereço: '+address+'\n'+
-
 'Pagamento: '+$('paymentMethod').value+'\n\n'+
-
 lines+'\n\n'+
-
 'Subtotal: '+money(subtotal)+'\n'+
-
 'Frete: A combinar\n'+
-
 'Total: '+money(subtotal);
 
-const url='https://wa.me/'+WHATSAPP+
-'?text='+encodeURIComponent(message);
+const url='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(message);
 
 window.open(url,'_blank');
 
-$('checkoutMessage').textContent=
-'Pedido registrado! Seu número é '+
-(order.order_number||order.id)+'.';
+$('checkoutMessage').textContent='Pedido registrado! Seu número é '+(order.order_number||order.id)+'.';
 
 cart=[];
-
 updateCart();
-
 $('checkoutForm').reset();
 
 }catch(err){
-
 console.error(err);
-
-$('checkoutMessage').textContent=
-'Não foi possível registrar o pedido: '+
-err.message+
-'. Nenhuma mensagem foi enviada. Entre em contato pelo WhatsApp.';
-
+$('checkoutMessage').textContent='Não foi possível registrar o pedido: '+err.message+'. Nenhuma mensagem foi enviada. Entre em contato pelo WhatsApp.';
 }finally{
-
 btn.disabled=false;
-
 btn.textContent='FINALIZAR PELO WHATSAPP';
-
 }
 
 };
 
 /* MENU */
 
-$('menuOpen').onclick=()=>
-$('drawer').classList.add('show');
-
-$('menuClose').onclick=()=>
-$('drawer').classList.remove('show');
+$('menuOpen').onclick=()=>$('drawer').classList.add('show');
+$('menuClose').onclick=()=>$('drawer').classList.remove('show');
 
 $('drawer').onclick=e=>{
-
-if(e.target===$('drawer'))
-$('drawer').classList.remove('show');
-
+if(e.target===$('drawer'))$('drawer').classList.remove('show');
 };
 
 document.querySelectorAll('.drawer-content a').forEach(a=>{
-
 a.onclick=()=>$('drawer').classList.remove('show');
-
 });
 
-/* FECHAR JANELAS */
+/* FECHAR MODAIS */
 
 document.querySelectorAll('[data-close]').forEach(b=>{
-
-b.onclick=()=>
-$(b.dataset.close).classList.remove('show');
-
+b.onclick=() =>$(b.dataset.close).classList.remove('show');
 });
 
 document.querySelectorAll('.overlay').forEach(o=>{
-
 o.onclick=e=>{
-
 if(e.target===o)o.classList.remove('show');
-
 };
-
 });
 
-/* INICIAR LOJA */
+/* INICIAR */
 
 try{
-
 await loadStore();
-
 }catch(e){
-
 console.error(e);
-
-$('products').textContent=
-'Não foi possível carregar os produtos. Verifique as permissões do Supabase.';
-
-$('offerProducts').innerHTML=`
-<div class="offer-empty">
-Não foi possível carregar as ofertas.
-</div>
-`;
-
+$('products').textContent='Não foi possível carregar os produtos. Verifique as permissões do Supabase.';
+$('offerProducts').innerHTML='<div class="offer-empty">Não foi possível carregar as ofertas.</div>';
 }
 
 </script>
-
 </body>
 </html>
-```
